@@ -35,11 +35,13 @@ h1.name{font-size:clamp(50px,15.5vw,92px);text-align:center;margin-top:4vh;max-w
 .say{margin-top:14px;font-size:18px;font-weight:700;text-align:center;text-wrap:balance;text-shadow:0 1px 8px rgba(20,33,48,.25)}
 .dare{display:inline-block;margin-top:6px;padding:8px 16px;border-radius:99px;background:var(--red);font-size:17px;font-weight:700}
 /* The pictures carry their shadow to the right: the snowman himself stands at 39% of the width. */
-.stage{position:relative;flex:1 1 0;min-height:200px;width:100%;max-width:640px;container-type:size}
+.stage{position:relative;flex:1 1 0;min-height:200px;width:100%;max-width:960px;container-type:size}
 .stage img{position:absolute;left:50%;bottom:34px;height:min(calc(100cqh - 48px),430px,104cqw);width:auto;transform:translateX(-39.5%)}
-.stage .left,.stage .right{height:min(calc(70cqh - 34px),300px,73cqw);bottom:66px}
-.stage .left{transform:translateX(calc(-39.5% - min(31.5cqw,186px)))}
-.stage .right{transform:translateX(calc(-39.5% + min(31.5cqw,186px)))}
+/* Everybody else stands behind him in one picture with him in its middle: 1700 x 1240, and 1240 x 1440 on a phone held upright. */
+.crowd{--h:min(100cqh - 4px,76cqw,660px);--him:.6}
+@media (max-aspect-ratio:4/5){.crowd{--h:min(100cqh - 8px,122cqw,900px);--him:.48}}
+.stage .crew{height:calc(var(--h));bottom:0;transform:translateX(-50%);max-width:none}
+.crowd #him{height:calc(var(--h)*var(--him));bottom:calc(var(--h)*.008)}
 .act{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;align-items:center}
 .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;border-radius:99px;background:var(--dark);color:#fff;font:inherit;font-size:19px;font-weight:700;text-decoration:none;transition:transform .15s ease-out;-webkit-tap-highlight-color:transparent}
 .go:active{transform:scale(.97)}
@@ -85,7 +87,7 @@ select{font:inherit;color:inherit;background:#fff;border:0;border-radius:99px;pa
 <h1 id="big" class="name">Rolly Snowman</h1>
 <p class="say" id="say">How far can one snowman roll?</p>
 <span class="dare" id="dare" hidden></span>
-<div class="stage" id="stage"><img class="left" src="him/13.webp" alt="" width="602" height="756"><img class="right" src="him/16.webp" alt="" width="602" height="756"><img id="him" src="him/1.webp" alt="" width="602" height="756"></div>
+<div class="stage crowd" id="stage"><picture><source media="(max-aspect-ratio: 4/5)" srcset="crew-tall.webp" width="1240" height="1440"><img class="crew" src="crew.webp" alt="" width="1700" height="1240"></picture><img id="him" src="him/1.webp" alt="" width="602" height="756"></div>
 <div class="act"><a class="go" id="go" href="degul://" hidden>Open the game</a><p class="note" id="note" role="status">Coming soon to iPhone</p></div>
 </header>
 <main>
@@ -105,7 +107,7 @@ const ALL = {"en": {"name": "Rolly Snowman", "who": "%@’s challenge", "dare": 
 const $ = i => document.getElementById(i);
 /* The page's own choice in the address first, then what the phone speaks. */
 function pick() {
-  const own = new URLSearchParams(location.search).get("lang"); if (ALL[own]) return own;
+  const own = new URLSearchParams(location.search).get("lang"); if (Object.hasOwn(ALL, own)) return own;
   for (const l of navigator.languages || [navigator.language || "en"]) { if (/^zh/i.test(l)) return "zh-Hant"; const s = l.slice(0, 2).toLowerCase(); if (ALL[s]) return s; }
   return "en";
 }
@@ -133,8 +135,8 @@ function show() {
   if (c) { const s = document.createElement("small"); s.textContent = "m"; h.append(s); }
   $("say").hidden = !!c; $("say").textContent = T.say;
   $("dare").hidden = !c; $("dare").textContent = T.dare;
-  /* A challenge shows who sent it; otherwise the everyday one stands between two friends. */
-  for (const i of $("stage").querySelectorAll(".left,.right")) i.hidden = !!c;
+  /* A challenge shows who sent it; otherwise the everyday one stands in front of everybody who is after him. */
+  $("stage").classList.toggle("crowd", !c); $("stage").querySelector(".crew").hidden = !!c;
   $("him").src = `him/${c ? c.skin : 1}.webp`;
   const g = $("go"); g.hidden = !c && !STORE; g.textContent = c ? T.go : T.get; g.href = c ? "degul://#" + c.raw : STORE || "#";
   note(STORE ? "" : T.soon, !!c);
