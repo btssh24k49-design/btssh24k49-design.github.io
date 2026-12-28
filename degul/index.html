@@ -127,19 +127,19 @@ select{font:inherit;color:var(--dark);background:#fff;border:0;border-radius:99p
 <body>
 <div class="top" aria-hidden="true"></div>
 <header class="hero" id="hero">
-<div class="sun" aria-hidden="true"><img src="rays.webp" alt="" width="640" height="640"><img src="sun.webp" alt="" width="640" height="640"></div>
+<div class="sun" aria-hidden="true"><img src="rays.e546b41a.webp" alt="" width="640" height="640"><img src="sun.6b7dd63a.webp" alt="" width="640" height="640"></div>
 <h1 class="logo" id="logo" aria-label="Rolly Snowman"></h1>
 <div class="dare" id="dare" hidden><p id="who"></p><strong id="big"></strong><span id="ask"></span></div>
-<picture class="scene" id="scene"><source media="(min-aspect-ratio: 4/5)" srcset="wide.webp" id="wide"><img src="tall.webp" alt="" id="tall" fetchpriority="high"></picture>
+<picture class="scene" id="scene"><source media="(min-aspect-ratio: 4/5)" srcset="wide.d5cbdd16.webp" id="wide"><img src="tall.aceaceab.webp" alt="" id="tall" fetchpriority="high"></picture>
 <img class="him" id="him" alt="" width="602" height="756" hidden>
-<img class="crow" src="crow.webp" alt="" width="266" height="206">
+<img class="crow" src="crow.855205b5.webp" alt="" width="266" height="206">
 <div class="foot"><a class="go" id="go" href="degul://" hidden></a><span class="go" id="soon">Coming soon to iPhone</span><p class="note" id="note" role="status"></p></div>
 </header>
 <main>
 <p class="say" id="say">Dodge them all. Keep rolling!</p>
-<section class="act play" style="--sky:#5b4693;--ground:#ccbff1;--cap:var(--snow)"><div class="cap"></div><div class="words"><h2 id="a0"></h2><p id="a1"></p></div><div class="film"><video src="clip/yeti.mp4" poster="clip/yeti.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
-<section class="act" style="--sky:#e25f55;--ground:#dad0ea;--cap:#ccbff1"><div class="cap"></div><div class="words"><h2 id="b0"></h2><p id="b1"></p></div><div class="film"><video src="clip/smash.mp4" poster="clip/smash.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
-<section class="act" style="--sky:#4f93d6;--ground:#c3e3f0;--cap:#dad0ea"><div class="cap"></div><div class="words"><h2 id="d0"></h2><p id="d1"></p></div><div class="film"><video src="clip/sun.mp4" poster="clip/sun.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="act play" style="--sky:#5b4693;--ground:#ccbff1;--cap:var(--snow)"><div class="cap"></div><div class="words"><h2 id="a0"></h2><p id="a1"></p></div><div class="film"><video src="clip/yeti.9fa50116.mp4" poster="clip/yeti.d7a89641.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="act" style="--sky:#e25f55;--ground:#dad0ea;--cap:#ccbff1"><div class="cap"></div><div class="words"><h2 id="b0"></h2><p id="b1"></p></div><div class="film"><video src="clip/smash.e73271f1.mp4" poster="clip/smash.1b1145a6.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
+<section class="act" style="--sky:#4f93d6;--ground:#c3e3f0;--cap:#dad0ea"><div class="cap"></div><div class="words"><h2 id="d0"></h2><p id="d1"></p></div><div class="film"><video src="clip/sun.6b43c3ff.mp4" poster="clip/sun.9c80bdb1.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
 <section class="maps" style="--cap:#c3e3f0"><div class="cap"></div><div class="words"><h2 id="c0"></h2><p id="c1"></p></div><div class="strip" id="strip" tabindex="0" role="group" aria-labelledby="c0"></div></section>
 <section class="looks" id="room" style="--cap:#cfd6f6"><div class="cap"></div><h2 id="looks"></h2><div class="row" id="row" tabindex="0" role="group" aria-labelledby="looks"></div></section>
 </main>
@@ -188,7 +188,7 @@ function show() {
   $("logo").hidden = !!c; logo(); $("dare").hidden = !c; $("hero").classList.toggle("dared", !!c);
   if (c) { $("who").textContent = who(c.name); $("big").textContent = c.metres.toLocaleString(lang); const s = document.createElement("small"); s.textContent = "m"; $("big").append(s); $("ask").textContent = T.dare; }
   /* A challenge shows who sent it; otherwise the everyday one stands in front of everybody who is after him. */
-  $("him").hidden = !c; if (c) $("him").src = `him/${c.skin}.webp`; $("tall").src = c ? "hill.webp" : "tall.webp"; $("wide").srcset = c ? "hill.webp" : "wide.webp";
+  $("him").hidden = !c; if (c) $("him").src = `him-eb8b3cb8/${c.skin}.webp`; $("tall").src = c ? "hill.4cb3fc24.webp" : "tall.aceaceab.webp"; $("wide").srcset = c ? "hill.4cb3fc24.webp" : "wide.d5cbdd16.webp";
   const g = $("go"); g.hidden = !c && !STORE; g.textContent = c ? T.go : T.get; g.href = c ? "degul://#" + c.raw : STORE || "#";
   $("soon").hidden = !g.hidden; $("soon").textContent = $("later").textContent = T.soon; $("later").hidden = !!STORE; $("get").hidden = !STORE; $("get").textContent = T.get; $("get").href = STORE || "#";
   note(c && !STORE ? T.soon : "", !!c);
@@ -205,8 +205,8 @@ for (const e of ["pagehide", "blur"]) addEventListener(e, () => clearTimeout(wai
 document.addEventListener("visibilitychange", () => clearTimeout(wait));
 for (const l in ALL) $("lang").add(new Option(SELF[l], l, false, l === lang));
 $("lang").addEventListener("change", e => { lang = e.target.value; T = ALL[lang]; const u = new URL(location); u.searchParams.set("lang", lang); history.replaceState(null, "", u); show(); });
-for (let i = 0; i < 10; i++) { const f = document.createElement("figure"), m = new Image(640, 1037); m.loading = "lazy"; m.alt = ""; m.src = `map/${i}.webp`; f.append(m, document.createElement("figcaption")); $("strip").append(f); }
-for (let i = 1; i <= 18; i++) { const m = new Image(602, 756); m.loading = "lazy"; m.alt = ""; m.src = `him/${i}.webp`; $("row").append(m); }
+for (let i = 0; i < 10; i++) { const f = document.createElement("figure"), m = new Image(640, 1037); m.loading = "lazy"; m.alt = ""; m.src = `map-53ecac31/${i}.webp`; f.append(m, document.createElement("figcaption")); $("strip").append(f); }
+for (let i = 1; i <= 18; i++) { const m = new Image(602, 756); m.loading = "lazy"; m.alt = ""; m.src = `him-eb8b3cb8/${i}.webp`; $("row").append(m); }
 addEventListener("hashchange", show); show();
 
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
