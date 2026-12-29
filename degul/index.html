@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rolly Snowman</title>
-<meta name="description" content="Roll a snowman down the hill, gather snow, crush houses and trick the yeti. A game for iPhone.">
-<meta name="theme-color" content="#3f97e4">
+<meta name="description" content="Roll a snowman down the hill, gather snow, crush houses and dodge the yeti. A game for iPhone and iPad.">
+<meta name="theme-color" content="#2a7fdb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="데굴데굴 눈사람 · Rolly Snowman">
 <meta property="og:description" content="도전장이 왔어요! 이길 수 있을까요? · You've been challenged!">
@@ -15,140 +15,212 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--sky:#3f97e4;--dark:#142130;--red:#d3222f;--snow:#e4f1fc;--room:#8fcaf2}
-html,body{background:var(--snow)}
+:root{--ink:#142130;--soft:#4c5f76;--snow:#f6fafe;--night:#1b2354;--red:#d3222f;--side:max(22px,calc(env(safe-area-inset-left) + 8px),calc(env(safe-area-inset-right) + 8px),calc(50vw - 590px));--bar:#2a7fdb}
+html{background:var(--snow)}
+body{background:var(--snow);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang TC","Noto Sans KR","Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang TC","Noto Sans KR","Segoe UI",sans-serif;color:var(--dark);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 :lang(ko){word-break:keep-all}:lang(ja){word-break:auto-phrase}
 :lang(ja) body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif}
 :lang(zh-Hant) body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif}
-/* Safari colours its bars after this strip: sky above. */
-.top{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--sky);z-index:9}
-:focus-visible{outline:3px solid var(--dark);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:10px}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+video,img,canvas{display:block}
+/* Safari on the phone gives its two bars the colour of what is fixed to the edges of the page: two thin strips that follow the scene. */
+.edge{position:fixed;left:0;right:0;height:6px;z-index:9;display:none;pointer-events:none}
+#top{top:0;background:#2a7fdb}#low{bottom:0;background:#e2f0fd}
+@supports (-webkit-touch-callout:none){.edge{display:block}}
 
-/* First screen, back to front: sky, sun, name, everybody on the slope. */
-.hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1200px;overflow:hidden;isolation:isolate;background:linear-gradient(#2f86dd,#64b0ee 34%,#b5defa 62%);color:#fff}
-.sun{position:absolute;z-index:0;width:min(29vw,18svh);aspect-ratio:1;right:1vw;top:29.5svh}
-.sun::before{content:"";position:absolute;inset:-70%;background:radial-gradient(circle,rgba(255,240,190,.85) 22%,rgba(255,236,176,.35) 42%,transparent 68%)}
-.sun img{position:absolute;inset:0;width:100%;height:100%}
-.sun img:first-child{animation:turn 60s linear infinite}
-@keyframes turn{to{transform:rotate(1turn)}}
-.logo{position:absolute;z-index:1;left:0;right:0;top:max(38px,calc(env(safe-area-inset-top) + 18px),6svh);text-align:center;font-size:21vw;font-weight:900;letter-spacing:-.045em;line-height:1.08;white-space:nowrap;text-shadow:0 .02em .32em rgba(16,72,140,.26)}
-.logo .l{display:block;width:max-content;margin:0 auto;text-indent:-.045em}
-.logo .l{animation:drop .75s cubic-bezier(.3,1.5,.5,1) backwards}
-.logo .l+.l{animation-delay:.09s}
+h2{font-size:clamp(39px,10.6vw,76px);font-weight:800;letter-spacing:-.045em;line-height:1.08;text-wrap:balance}
+:lang(en) h2,:lang(es) h2,:lang(fr) h2,:lang(de) h2{letter-spacing:-.035em;font-size:clamp(33px,9.3vw,72px)}
+
+/* First screen: everybody behind him, alive. It stays where it is while the next sheet slides over it. */
+.open{position:relative}
+.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#e2f0fd linear-gradient(#2a7fdb,#2a7fdb);color:#fff}
+.cover{position:absolute;left:0;right:0;bottom:0;margin:auto;aspect-ratio:1080/1930;min-width:100%;z-index:0}
+.cover>*,.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* On a tall phone there is more sky than the film has: its upper edge melts into the same blue. */
+.cover::before{content:"";position:absolute;z-index:3;left:0;right:0;top:-1px;height:9%;background:linear-gradient(#2a7fdb,transparent)}
+.hero::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:9%;background:linear-gradient(transparent,#e2f0fd);pointer-events:none}
+.logo{position:absolute;z-index:2;left:0;right:0;top:max(18px,calc(env(safe-area-inset-top) + 14px),3.1svh);text-align:center;font-size:20vw;font-weight:900;letter-spacing:-.045em;line-height:1.06;white-space:nowrap}
+:lang(en) .logo,:lang(es) .logo,:lang(fr) .logo,:lang(de) .logo{line-height:.98}
+.logo .l{display:block;width:max-content;margin:0 auto;text-indent:-.045em;animation:drop .7s cubic-bezier(.3,1.4,.5,1) backwards}
+.logo .l+.l{animation-delay:.08s}
 @keyframes drop{from{transform:translateY(-190px)}}
-.scene{position:absolute;inset:0;z-index:2;animation:rise .7s cubic-bezier(.2,.9,.25,1) backwards}
-@keyframes rise{from{transform:translateY(9%)}}
-.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.crow{position:absolute;z-index:3;width:min(25vw,15svh);height:auto;left:4vw;top:30svh;animation:hover 3.4s ease-in-out infinite alternate}
-@keyframes hover{from{transform:translateY(-5px) rotate(-3deg)}to{transform:translateY(7px) rotate(4deg)}}
-.hero::after{content:"";position:absolute;z-index:4;left:0;right:0;bottom:0;height:13%;background:linear-gradient(transparent,var(--snow) 94%);pointer-events:none}
-.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;z-index:4;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(var(--x),105svh)}}
-.foot{position:absolute;z-index:5;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
-.go{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 30px;border:0;border-radius:99px;background:var(--dark);color:#fff;font:inherit;font-size:18px;font-weight:800;letter-spacing:-.01em;text-decoration:none;text-align:center;-webkit-tap-highlight-color:transparent}
-a.go{transition:transform .15s ease-out}a.go:active{transform:scale(.96)}
-.go:focus-visible{border-radius:99px}
-.note{color:var(--dark);font-size:15px;font-weight:600;line-height:1.45;text-align:center;max-width:23em}.note:empty{display:none}.note a{color:inherit}
-/* A friend's challenge: his metres in the sky, and who rolled them on the slope. */
-.dare{position:absolute;z-index:1;left:0;right:0;top:max(40px,calc(env(safe-area-inset-top) + 20px),6svh);padding:0 20px;text-align:center}
-.dare p{font-size:21px;font-weight:800;overflow-wrap:anywhere;text-wrap:balance}
-.dare strong{display:block;font-size:clamp(84px,27vw,150px);font-weight:900;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums;text-shadow:0 5px 0 #2a78c8}
+.foot{position:absolute;z-index:4;left:0;right:0;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px),3.2svh);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.015em;text-decoration:none;text-align:center;transition:transform .15s ease-out}
+.go:active{transform:scale(.96)}.go:focus-visible{border-radius:99px}
+.soon{font-size:clamp(17px,1.6vw,27px);font-weight:700;letter-spacing:-.02em;text-align:center;color:var(--ink)}
+.note{color:var(--ink);font-size:15px;font-weight:600;line-height:1.45;text-align:center;max-width:23em;text-wrap:balance}.note:empty{display:none}.note a{color:inherit}
+/* A friend's challenge: the metres in the sky, and who rolled them on the slope. */
+.dare{position:absolute;z-index:2;left:0;right:0;top:max(40px,calc(env(safe-area-inset-top) + 20px),6svh);padding:0 20px;text-align:center}
+.dare p{font-size:21px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}
+.dare strong{display:block;font-size:clamp(84px,27vw,150px);font-weight:900;letter-spacing:-.045em;line-height:1.05;font-variant-numeric:tabular-nums}
 .dare small{font-size:.4em;letter-spacing:0;margin-left:.05em}
-.dare span{display:inline-block;margin-top:8px;padding:9px 18px;border-radius:99px;background:var(--red);font-size:17px;font-weight:800}
-.hero .him{position:absolute;z-index:3;height:min(47svh,120vw);width:auto;left:50%;bottom:15svh;transform:translateX(-39.5%)}
-.card .foot{display:none}      /* ?card: the picture for link previews, taken at 1200 x 630 */
-.dared .sun,.dared .crow{display:none}
+.dare span{display:inline-block;margin-top:8px;padding:9px 18px;border-radius:99px;background:var(--red);font-size:17px;font-weight:700}
+.field{position:absolute;inset:0;z-index:0;background:#7bc1ee}
+.hero .world{top:16%}.hero .he{height:42%;top:25.5%}
+.dared .cover{display:none}
+.card .foot,.card .roll,.card main>section,.card .end{display:none}      /* ?card: the picture for link previews, taken at 1200 x 630 */
 
-.say{padding:64px 24px 84px;font-size:clamp(38px,11.2vw,84px);font-weight:900;letter-spacing:-.045em;line-height:1.1;text-align:center;text-wrap:balance}
-:lang(en) .say,:lang(es) .say,:lang(fr) .say,:lang(de) .say{letter-spacing:-.035em}
+/* The finger rolls him: a sheet that comes up over the first screen, stands still, and shows one picture after another. */
+.roll{position:relative;z-index:1;height:460vh}      /* its last 100 run under the next part, which comes up while everything is white */
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#d5c8e2;color:#fff;border-radius:var(--round,40px) var(--round,40px) 0 0;isolation:isolate}
+.stage canvas,.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.stage::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:44%;background:linear-gradient(#cf5b55,rgba(209,94,87,.92) 42%,rgba(214,104,96,.62) 68%,rgba(221,120,108,0));opacity:var(--told,1)}      /* the glow of the evening sky: snowy roofs go by behind white words */
+.told{position:absolute;z-index:2;left:0;right:0;top:max(46px,calc(env(safe-area-inset-top) + 28px),7svh);padding:0 20px;text-align:center;opacity:var(--told,1)}
+.told p{margin-top:8px;font-size:clamp(17px,2.5vw,27px);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+/* The gauge of the game: snow fills it, and what it reaches breaks. */
+.gauge{position:relative;width:min(70vw,340px);height:12px;margin:44px auto 0;border-radius:99px;background:rgba(255,255,255,.34)}
+.gauge i{position:absolute;inset:0;border-radius:99px;background:#fff;transform-origin:0 50%;clip-path:inset(0 calc(100% - var(--full,0)*100%) 0 0 round 99px)}
+.gauge img{position:absolute;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;padding:7px;border-radius:50%;background:#f0c4bd;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background-color .2s}
+.gauge img.on{background:#fff;transform:scale(1.14)}
+.white{position:absolute;inset:0;z-index:3;background:var(--snow);opacity:var(--white,0);pointer-events:none}
 
-/* Every scene has the sky of its own clip; the ground of the one before hangs over it like snow on a roof. */
-.act{position:relative;background:linear-gradient(var(--sky) 60%,var(--ground) 60%);color:#fff;padding-top:104px}
-.cap{position:absolute;left:0;right:0;top:-2px;height:60px;pointer-events:none}
-.cap::before,.cap::after{content:"";transition:background-color .5s;position:absolute;inset:0;background:var(--cap);-webkit-mask:var(--drift) 0 0/390px 62px repeat-x;mask:var(--drift) 0 0/390px 62px repeat-x}
-.cap::before{top:7px;background:color-mix(in srgb,var(--cap),#4a7cc4 38%)}
-:root{--drift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 62' preserveAspectRatio='none'%3E%3Cpath d='M0 0H390V20C378 20 375 37 358 37S337 23 322 23 308 51 283 51 260 27 243 27 231 39 216 39 201 22 184 22 171 45 147 45 126 24 108 24 97 34 84 34 71 21 57 21 46 41 28 41 12 20 0 20Z'/%3E%3C/svg%3E")}
-.words{position:relative;z-index:2;padding:0 24px;max-width:640px}
-h2{font-size:clamp(44px,12.6vw,88px);font-weight:900;letter-spacing:-.045em;line-height:1.04;text-wrap:balance}
-:lang(en) h2,:lang(es) h2,:lang(fr) h2,:lang(de) h2{letter-spacing:-.035em}
-.words p{margin-top:16px;font-size:18px;line-height:1.5;font-weight:600;max-width:23em;text-wrap:balance}
-.film{position:relative;margin-top:-6vw}
-.film video{display:block;width:100%;aspect-ratio:800/1160;object-fit:cover}
-.film video+video{position:absolute;top:0;left:0;height:100%;transition:opacity .45s linear}.film video.off{opacity:0}
-/* The edges of a clip melt into the page: colour laid over it, not a mask, which a phone would have to work out anew for every picture. */
-.film::before,.film::after{content:"";position:absolute;z-index:1;left:0;right:0;pointer-events:none}
-.film::before{top:-1px;height:17%;background:linear-gradient(var(--sky),transparent)}
-.film::after{bottom:-1px;height:7.5%;background:linear-gradient(transparent,var(--ground))}
-/* The very screen you play on, phone and all. */
-.act.play{background:var(--sky);padding-bottom:64px}
-.act.play .film{width:min(74vw,340px);margin:38px auto 0;border-radius:min(11.5vw,53px);box-shadow:0 0 0 7px #0e1120,0 24px 50px rgba(14,12,48,.42)}.act.play .film::before,.act.play .film::after{display:none}
-.act.play video{aspect-ratio:720/1564;border-radius:min(11.5vw,53px)}
-@media (min-width:820px){
- .act{padding:0;background:var(--sky);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw;min-height:min(100vh,900px);padding:120px max(5vw,calc(50vw - 640px)) 100px}
- .film{width:min(100%,520px);margin:0;justify-self:center}.film::before,.film::after{display:none}.film video{border-radius:44px}
- .act.play{padding-bottom:100px}.act.play .film{width:min(100%,360px);margin:0;border-radius:56px}.act.play video{border-radius:56px}
- .act:nth-of-type(even) .film{order:-1}
- .act .words{padding:0}.words p{font-size:21px}
- .maps .words,.looks h2{padding:0 max(5vw,calc(50vw - 640px))}.maps .words,.looks h2{max-width:none}
+/* Everybody who is after him, one card each. */
+.foes{position:relative;z-index:1;margin-top:-100vh;padding:clamp(40px,8vw,72px) 0 clamp(64px,10vw,120px)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--side)}
+.head h2{max-width:11em}
+.ways{display:none;gap:10px;flex:none;padding-bottom:10px}
+.ways button{width:46px;height:46px;border-radius:50%;background:#e2ebf5;display:grid;place-items:center;transition:opacity .2s,transform .15s}
+.ways button:active{transform:scale(.93)}.ways button[aria-disabled=true]{opacity:.38;cursor:default}.ways button:focus-visible{border-radius:50%}
+.ways svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine) and (min-width:760px){.ways{display:flex}}
+.cards{list-style:none;display:flex;gap:16px;overflow-x:auto;padding:30px var(--side) 6px;scroll-snap-type:x mandatory;scroll-padding:0 var(--side);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cards::-webkit-scrollbar,.pick::-webkit-scrollbar{display:none}
+.cards li{flex:none;width:min(77vw,320px);scroll-snap-align:start}
+.film{position:relative;overflow:hidden;isolation:isolate}
+.cards .film{aspect-ratio:3/4;border-radius:32px;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .under{z-index:0}.film .over{z-index:1}
+.cards h3{margin-top:18px;font-size:24px;font-weight:800;letter-spacing:-.035em}
+.cards p span,.play p span{display:inline-block}
+.play .film>*{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}      /* no rim of the still picture round the film */
+.cards p{margin-top:5px;font-size:17px;line-height:1.45;letter-spacing:-.012em;color:var(--soft);max-width:19em;text-wrap:pretty}
+
+/* The real thing, on the two devices it runs on. */
+.play{position:relative;z-index:1;margin:0 12px;border-radius:44px;background:var(--night);color:#fff;padding:clamp(52px,8vw,96px) clamp(20px,5vw,80px) clamp(44px,7vw,88px);overflow:hidden;overflow:clip}
+.play p{margin-top:14px;font-size:clamp(17px,1.8vw,24px);line-height:1.5;letter-spacing:-.012em;color:#c5cdf0;max-width:24em;text-wrap:pretty}
+.two{position:relative;margin:36px auto 0;max-width:600px;aspect-ratio:1/1.12}
+.pad,.phone{position:absolute;background:#05070d}
+.pad{right:0;top:0;width:82%;aspect-ratio:.76305;padding:2.9%;border-radius:6.4%/4.8%;box-shadow:0 0 0 1.5px #39427c,0 30px 70px rgba(4,7,30,.5)}
+.phone{left:0;bottom:0;width:38%;aspect-ratio:.4796;padding:1.35%;border-radius:17.6%/8.2%;box-shadow:0 0 0 1.5px #4a548f,0 24px 60px rgba(4,7,30,.62)}
+.pad .film,.phone .film{width:100%;height:100%;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.pad .film{border-radius:4%/3%}.phone .film{border-radius:15.4%/7.1%}
+@media (min-width:900px){
+ .play{margin:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;padding-left:max(48px,calc(50vw - 614px));padding-right:max(48px,calc(50vw - 614px))}
+ .two{width:100%;margin:0 0 0 auto}
 }
 
-/* All ten maps side by side, one long slope. */
-.maps{position:relative;background:#131a3a;color:#fff;padding-top:112px}
-.strip{display:flex;overflow-x:auto;margin-top:34px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.strip::-webkit-scrollbar,.looks .row::-webkit-scrollbar{display:none}
-.strip figure{position:relative;flex:none;width:min(62vw,330px);scroll-snap-align:center}
-.strip img{display:block;width:100%;aspect-ratio:640/1037;object-fit:cover}
-.strip figcaption{position:absolute;left:0;right:0;top:0;padding:22px 14px 44px;background:linear-gradient(rgba(20,33,48,.34),transparent);font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.12;text-align:center;text-wrap:balance;text-shadow:0 2px 0 rgba(20,33,48,.35)}
+/* The wardrobe of the game: he stands on one of the slopes, and everything he can wear lies in front of him. */
+.dress{position:relative;z-index:1;touch-action:pan-y;margin-top:clamp(64px,10vw,120px);height:100vh;height:100svh;min-height:600px;max-height:1080px;overflow:hidden;border-radius:44px;isolation:isolate;background:#5d4d97;color:#fff;transition:color .3s}
+.dress.light{color:var(--ink)}
+.world{position:absolute;left:50%;top:0;height:100%;min-width:100%;aspect-ratio:1080/1800;transform:translateX(-50%)}
+.world>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s}
+.world>img.on{opacity:1}
+.he{position:absolute;aspect-ratio:640/807;height:47%;left:50%;top:20.6%;transform:translateX(-34.2%)}
+.he img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.he img.on{opacity:1}
+.he div{position:absolute;inset:0;transform-origin:34.2% 95.7%;touch-action:pan-y;cursor:pointer}
+.dress h2{font-size:min(clamp(36px,10vw,76px),8.6svh);position:absolute;z-index:2;left:0;right:0;top:max(34px,6svh);padding:0 20px;text-align:center}
+.tray{position:absolute;z-index:3;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:auto;max-width:620px;padding:12px 0 12px;border-radius:34px;overflow:hidden;color:var(--ink);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 12px 36px rgba(12,22,60,.18)}
+.tabs{position:relative;display:flex;margin:0 12px;padding:3px;border-radius:99px;background:rgba(20,33,48,.10)}
+.tabs button{position:relative;z-index:1;flex:1;min-height:38px;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.tabs button:focus-visible{border-radius:99px}
+.tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;box-shadow:0 1px 5px rgba(12,22,60,.16);transition:transform .38s cubic-bezier(.3,1.15,.4,1)}
+.tabs.two2::before{transform:translateX(100%)}
+.pick{touch-action:pan-x pan-y;display:flex;gap:8px;overflow-x:auto;padding:12px 14px 2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pick button{position:relative;flex:none;transition:transform .15s}.pick button:active{transform:scale(.94)}
+.looks button{width:74px;height:74px;border-radius:22px;overflow:hidden;background:rgba(255,255,255,.66)}
+.looks img{position:absolute;left:4px;bottom:0;width:66px;height:66px;pointer-events:none}
+.places button{width:104px;font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1.25;color:var(--ink);text-align:center}
+.places img{width:104px;height:74px;object-fit:cover;border-radius:18px;margin-bottom:6px;pointer-events:none}
+.looks button[aria-pressed=true]{background:#fff}.looks button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 3px var(--ink)}
+.places button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:0;height:74px;border-radius:18px;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--ink)}
+.pick button:focus-visible{border-radius:22px;outline-offset:-3px}
+@media (prefers-reduced-transparency:reduce){.tray{background:#f2f6fb;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-/* The wardrobe: whoever stands in the middle is the big one, and the room takes his colour. */
-.looks{position:relative;padding:112px 0 74px;transition:background-color .5s;background:var(--room);overflow:hidden}
-.looks h2{padding:0 24px;max-width:900px}
-.row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:18px calc(50vw - min(31vw,160px)) 0}
-.row img{flex:none;width:min(62vw,320px);height:auto;scroll-snap-align:center;transform-origin:39.5% 88%;will-change:transform}
-
-.end{position:relative;background:linear-gradient(#2f86dd,#6db6f0);color:#fff;text-align:center;padding:128px 24px max(30px,env(safe-area-inset-bottom))}
-.end .icon{width:132px;height:132px;border-radius:30px;box-shadow:0 14px 30px rgba(16,58,110,.32)}
-.end b{display:block;margin:20px 0 26px;font-size:34px;font-weight:900;letter-spacing:-.04em}
-footer{margin-top:72px;display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;align-items:center;font-size:16px;font-weight:700}
+.end{position:relative;z-index:1;background:var(--snow);text-align:center;padding:clamp(84px,13vw,150px) 22px max(26px,env(safe-area-inset-bottom))}
+.end .icon{width:128px;height:128px;margin:0 auto;border-radius:29px;box-shadow:0 18px 40px rgba(22,62,120,.24)}
+.end b{display:block;margin:24px 0 10px;font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:-.045em}
+.end .go{margin-top:16px}
+footer{margin-top:clamp(84px,12vw,130px);display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;align-items:center;font-size:15px;font-weight:600;color:var(--soft)}
 footer a{color:inherit;text-decoration:none;padding:12px 0}footer a:hover{text-decoration:underline;text-underline-offset:4px}
-select{font:inherit;color:var(--dark);background:#fff;border:0;border-radius:99px;padding:10px 16px}
+select{font:inherit;color:inherit;background:#e6eef7;border:0;border-radius:99px;padding:10px 14px}
 
-@media (min-aspect-ratio:4/5){
- .hero::after{height:7%}
- .logo{top:max(30px,6svh)}
- .sun{width:min(21vw,31svh);right:3.5vw;top:7svh}
- .crow{width:min(11vw,16svh);left:17vw;top:27svh}
+/* Once the game is out: a small bar that keeps the way to it at hand. */
+.bar{position:fixed;z-index:8;left:50%;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:99px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 34px rgba(12,22,60,.2);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.3,1.1,.4,1);visibility:hidden}
+.bar.on{transform:translate(-50%,0);visibility:visible}
+.bar img{width:36px;height:36px;border-radius:9px}.bar .go{min-height:40px;padding:0 18px;font-size:16px}
+
+@media (min-aspect-ratio:3/5){
+ .cover{aspect-ratio:1280/1520}
+ .world{aspect-ratio:2000/1125}
+ .he{height:55%;top:20%}
+ .hero .world{top:10%}.hero .he{height:45%;top:29.6%}
 }
-@media (prefers-reduced-motion:reduce){.flake{display:none}.sun img,.logo .l,.scene,.crow{animation:none!important}.go,.looks,.cap::before,.cap::after{transition:none}}
+@media (min-aspect-ratio:19/20){
+ .cover{aspect-ratio:1920/1120}
+ .logo{top:max(26px,5svh)}
+ .told{top:max(22px,3.6svh)}.told h2{font-size:clamp(40px,7.4svh,68px)}.told p{margin-top:5px;font-weight:700}.gauge{margin-top:46px}
+}
+/* Flatter than that the crow would lose his head: a film of its own, with everybody in one long row. */
+@media (min-aspect-ratio:61/32){.cover{aspect-ratio:2016/960}}
+@media (min-width:1180px){.cards p{font-size:19px}.cards h3{font-size:27px}}
+@media (max-height:700px){.dress{min-height:560px}}
+@media (max-width:389px){.soon{font-size:15px}}
+@media (max-height:620px){.he{height:43%;top:19.4%}}
+/* A phone lying on its side. */
+@media (max-height:519px){
+ .hero{min-height:0}.foot{bottom:max(12px,env(safe-area-inset-bottom))}.logo{top:12px}
+ .dared .dare{top:50%;left:max(24px,env(safe-area-inset-left));right:50vw;padding:0;transform:translateY(-68%)}.dared .dare strong{font-size:min(13vw,26svh)}.dared .dare::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -50px;background:radial-gradient(closest-side,rgba(123,193,238,.96) 30%,rgba(123,193,238,0))}.dared .dare p{font-size:18px}.dared .dare span{padding:6px 14px;font-size:15px;margin-top:4px}
+ .dared .foot{left:max(24px,env(safe-area-inset-left));right:50vw;padding:0}.dared .go{min-height:48px}.hero .he{left:73%;height:74%;top:13%}
+ .foes h2,.play h2{font-size:34px}
+ .told{top:50%;left:var(--side);right:auto;width:31vw;padding:0;text-align:left;transform:translateY(-50%)}.told h2{font-size:clamp(26px,3.9vw,38px)}.told p{font-size:15px}.gauge{width:min(27vw,240px);margin:32px 0 0}.gauge img{width:38px;height:38px;margin:-19px 0 0 -19px;padding:6px}
+ .stage::before{height:100%;background:linear-gradient(rgba(207,91,85,1),rgba(212,102,94,.4) 9%,rgba(221,120,108,0) 26%),linear-gradient(90deg,rgba(207,91,85,.92),rgba(209,94,87,.86) calc(var(--side) + 17vw),rgba(212,100,92,.62) calc(var(--side) + 25vw),rgba(217,112,102,.2) calc(var(--side) + 32vw),rgba(221,120,108,0) calc(var(--side) + 38vw))}.stage canvas,.still{object-position:50% 62%}
+ .foes{padding-top:30px}.cards{padding-top:20px}.cards li{width:clamp(180px,56svh,236px)}.cards .film{border-radius:26px}.cards h3{margin-top:12px;font-size:20px}.cards p{font-size:15px}
+ .play{margin:0 calc(var(--side) - 10px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:24px 32px;border-radius:36px}.play p{font-size:15px;margin-top:8px}.two{width:min(78svh,40vw);margin:0}
+ .end{padding-top:56px}.end .icon{width:96px;height:96px;border-radius:22px}.end b{margin-top:16px;font-size:34px}footer{margin-top:40px}
+ .dress{min-height:270px}.he{left:25%;height:74%;top:15%}.dress h2{font-size:clamp(21px,3.2vw,31px);left:46vw;right:max(20px,env(safe-area-inset-right));top:12%}.tray{left:46vw;right:max(20px,env(safe-area-inset-right));bottom:11%}
+}
+@media (max-height:300px){.dared .dare{transform:translateY(-73%)}.dared .dare p{font-size:16px}.dared .dare strong{font-size:min(12vw,23svh)}.dared .dare span{margin-top:4px}.dared .foot{bottom:10px;gap:7px}.dared .go{min-height:44px}}
+@media (prefers-reduced-motion:reduce){.logo .l{animation:none}.roll{height:auto}.foes{margin-top:0}.go,.gauge img,.tabs::before,.bar,.pick button{transition:none}.stage{position:relative;height:100svh}}
 </style>
 </head>
 <body>
-<div class="top" aria-hidden="true"></div>
+<div class="edge" id="top" aria-hidden="true"></div><div class="edge" id="low" aria-hidden="true"></div>
+<main>
+<div class="open">
 <header class="hero" id="hero">
-<div class="sun" aria-hidden="true"><img src="rays.e546b41a.webp" alt="" width="640" height="640"><img src="sun.6b7dd63a.webp" alt="" width="640" height="640"></div>
+<div class="cover" id="cover" aria-hidden="true"><picture><source media="(min-aspect-ratio:61/32)" srcset="cover-28235dbc/low.webp"><source media="(min-aspect-ratio:19/20)" srcset="cover-28235dbc/wide.webp"><source media="(min-aspect-ratio:3/5)" srcset="cover-28235dbc/mid.webp"><img src="cover-28235dbc/tall.webp" alt="" width="1080" height="1930" fetchpriority="high"></picture></div>
+<div class="field" id="field" hidden></div>
 <h1 class="logo" id="logo" aria-label="Rolly Snowman"></h1>
 <div class="dare" id="dare" hidden><p id="who"></p><strong id="big"></strong><span id="ask"></span></div>
-<picture class="scene" id="scene"><source media="(min-aspect-ratio: 4/5)" srcset="wide.d5cbdd16.webp" id="wide"><img src="tall.aceaceab.webp" alt="" id="tall" fetchpriority="high"></picture>
-<img class="him" id="him" alt="" width="602" height="756" hidden>
-<img class="crow" src="crow.855205b5.webp" alt="" width="266" height="206">
-<div class="foot"><a class="go" id="go" href="degul://" hidden></a><span class="go" id="soon">Coming soon to iPhone</span><p class="note" id="note" role="status"></p></div>
+<div class="foot"><a class="go" id="go" href="degul://" hidden></a><p class="soon" id="soon">Coming soon to iPhone and iPad</p><p class="note" id="note" role="status"></p></div>
 </header>
-<main>
-<p class="say" id="say">Dodge them all. Keep rolling!</p>
-<section class="act play" style="--sky:#5b4693;--ground:#ccbff1;--cap:var(--snow)"><div class="cap"></div><div class="words"><h2 id="a0"></h2><p id="a1"></p></div><div class="film"><video src="clip/yeti.9fa50116.mp4" poster="clip/yeti.d7a89641.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
-<section class="act" style="--sky:#e25f55;--ground:#dad0ea;--cap:#ccbff1"><div class="cap"></div><div class="words"><h2 id="b0"></h2><p id="b1"></p></div><div class="film"><video src="clip/smash.e73271f1.mp4" poster="clip/smash.1b1145a6.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
-<section class="act" style="--sky:#4f93d6;--ground:#c3e3f0;--cap:#dad0ea"><div class="cap"></div><div class="words"><h2 id="d0"></h2><p id="d1"></p></div><div class="film"><video src="clip/sun.6b43c3ff.mp4" poster="clip/sun.9c80bdb1.jpg" muted playsinline preload="none" aria-hidden="true"></video></div></section>
-<section class="maps" style="--cap:#c3e3f0"><div class="cap"></div><div class="words"><h2 id="c0"></h2><p id="c1"></p></div><div class="strip" id="strip" tabindex="0" role="group" aria-labelledby="c0"></div></section>
-<section class="looks" id="room" style="--cap:#cfd6f6"><div class="cap"></div><h2 id="looks"></h2><div class="row" id="row" tabindex="0" role="group" aria-labelledby="looks"></div></section>
+<section class="roll" id="roll"><div class="stage" id="stage">
+<img class="still" id="still" alt=""><canvas id="film" aria-hidden="true"></canvas>
+<div class="told" id="told"><h2 id="r0"></h2><p id="r1"></p>
+<div class="gauge" id="gauge" aria-hidden="true"><i></i><img src="mark/rock.f54cfa2f.webp" alt="" width="120" height="120" style="left:24%"><img src="mark/tree.4a8e514e.webp" alt="" width="120" height="120" style="left:58%"><img src="mark/house.1d38c666.webp" alt="" width="120" height="120" style="left:92%"></div></div>
+<div class="white" id="white"></div>
+</div></section>
+</div>
+<section class="foes" id="foes"><div class="head"><h2 id="f0"></h2><div class="ways"><button type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+<ul class="cards" id="cards"></ul></section>
+<section class="play" id="play"><div><h2 id="p0"></h2><p id="p1"></p></div>
+<div class="two" aria-hidden="true"><div class="pad"><div class="film"><img src="play-d9fe5d0c/pad.webp" alt="" loading="lazy" width="820" height="1094"></div></div><div class="phone"><div class="film"><img src="play-d9fe5d0c/phone.webp" alt="" loading="lazy" width="500" height="1084"></div></div></div></section>
+<section class="dress" id="dress"><div class="world" id="world"><div class="he" id="he"><div id="body"></div></div></div>
+<h2 id="w0"></h2>
+<div class="tray"><div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="tab0" aria-controls="looks" aria-selected="true"></button><button type="button" role="tab" id="tab1" aria-controls="places" aria-selected="false" tabindex="-1"></button></div>
+<div class="pick looks" id="looks" role="tabpanel" aria-labelledby="tab0"></div><div class="pick places" id="places" role="tabpanel" aria-labelledby="tab1" hidden></div></div></section>
 </main>
-<div class="end" style="--cap:var(--room)"><div class="cap"></div><img class="icon" src="icon.png" alt="" width="132" height="132"><b id="name">Rolly Snowman</b><a class="go" id="get" href="#" hidden></a><span class="go" id="later"></span>
+<div class="end" id="end"><img class="icon" src="icon.png" alt="" width="128" height="128"><b id="name">Rolly Snowman</b><a class="go" id="get" href="#" hidden></a><p class="soon" id="later"></p>
 <footer><a id="support" href="support/">Help and contact</a><a id="privacy" href="privacy/">Privacy</a><select id="lang" aria-label="Language"></select></footer></div>
+<div class="bar" id="bar" hidden><img src="icon.png" alt="" width="36" height="36"><span id="bar0"></span><a class="go" id="bar1" href="#"></a></div>
 <script>
 const STORE = "";   // the App Store address, once the game is out
-const ALL = {"en": {"name": "Rolly Snowman", "who": "%@’s challenge", "dare": "Can you beat it?", "say": "Dodge them all. Keep rolling!", "go": "Take the challenge", "open": "Open the game", "get": "Get it on the App Store", "soon": "Coming soon to iPhone", "none": "Have the game but nothing opens? Open this page in Safari.", "logo": ["Rolly", "Snowman"], "a": ["Trick the yeti", "Duck under the bar. The yeti right behind you won’t."], "d": ["Beware of the sun", "Stay in the light and you melt. Hide in the shadow of a tree or a rock."], "maps": ["Snowy Woods", "Mountain Village", "Ice Cave", "Ski Resort", "Funfair", "Candy Town", "Snowy City", "Spring Hill", "Hot Spring Town", "Winter Market"], "b": ["Grow big, crush everything", "Every bit of snow makes you bigger. First rocks, then trees, then whole houses."], "c": ["Ten places to roll through", "An ice cave, a candy land, a winter market. On Spring Hill, just don’t melt."], "looks": "Eighteen looks to roll in", "privacy": "Privacy", "support": "Help and contact", "lang": "Language"}, "ko": {"name": "데굴데굴 눈사람", "who": "%@의 도전장", "dare": "이길 수 있을까요?", "say": "방해꾼들을 피해서 어디까지 굴러갈까?", "go": "도전 받기", "open": "게임 열기", "get": "앱스토어에서 받기", "soon": "곧 아이폰에서 만나요", "none": "게임이 있는데 안 열리면, 이 페이지를 Safari에서 열어 주세요.", "logo": ["데굴데굴", "눈사람"], "a": ["설인을 골탕먹여요", "막대 밑으로 쏙 지나가면, 뒤따라오던 설인만 쿵 부딪혀요."], "d": ["해님을 조심해요", "햇볕을 오래 쬐면 녹아요. 나무랑 바위 그림자에 쏙 숨어요."], "maps": ["눈 덮인 숲", "산골 마을", "얼음 동굴", "스키장", "놀이공원", "과자 나라", "눈 오는 도시", "봄이 오는 언덕", "온천 마을", "겨울 야시장"], "b": ["커지면 다 부숴요", "눈을 모을수록 커져요. 처음엔 바위, 그다음엔 나무, 나중엔 집까지 부숴요."], "c": ["굴러갈 곳이 열 군데예요", "얼음 동굴, 과자 나라, 겨울 야시장. 봄이 오는 언덕에서는 녹지 않게 조심해요."], "looks": "열여덟 가지 스킨으로 굴러요", "privacy": "개인정보 처리방침", "support": "도움말과 문의", "lang": "언어"}, "ja": {"name": "ころりん雪だるま", "who": "%@さんからの挑戦状", "dare": "勝てるかな？", "say": "じゃまものをよけて、どこまで転がれる？", "go": "挑戦を受ける", "open": "ゲームを開く", "get": "App Storeで入手", "soon": "もうすぐiPhoneに登場", "none": "ゲームがあるのに開かないときは、このページをSafariで開いてください。", "logo": ["ころりん", "雪だるま"], "a": ["イエティをこらしめよう", "バーの下をくぐれば、追ってくるイエティだけがゴツン。"], "d": ["太陽に気をつけて", "日なたに長くいると、とけてしまいます。木や岩のかげにかくれよう。"], "maps": ["雪の森", "山の村", "氷のどうくつ", "スキー場", "遊園地", "おかしの国", "雪の街", "春の丘", "温泉の町", "冬の夜市"], "b": ["大きくなって、ぜんぶこわそう", "雪を集めるほど大きくなります。岩、木、そして最後は家までこわせます。"], "c": ["転がる場所は10か所", "氷のどうくつ、おかしの国、冬の夜市。春の丘では、とけないように気をつけて。"], "looks": "18種類のスキンで転がろう", "privacy": "プライバシーポリシー", "support": "ヘルプとお問い合わせ", "lang": "言語"}, "zh-Hant": {"name": "滾滾雪人", "who": "%@ 的挑戰書", "dare": "你贏得了嗎？", "say": "閃開搗蛋鬼，你能滾多遠？", "go": "接受挑戰", "open": "打開遊戲", "get": "在 App Store 下載", "soon": "即將登上 iPhone", "none": "裝了遊戲卻打不開？請用 Safari 開啟這個頁面。", "logo": ["滾滾", "雪人"], "a": ["惡整雪怪", "從橫桿下鑽過去，追在後面的雪怪就會一頭撞上。"], "d": ["小心太陽", "曬太久就會融化。快躲進樹和岩石的影子裡。"], "maps": ["白雪森林", "山中小村", "冰洞", "滑雪場", "遊樂園", "糖果王國", "飄雪城市", "春來山坡", "溫泉小鎮", "冬季夜市"], "b": ["越滾越大，全部撞碎", "收集白雪就會變大。先是岩石，再來是樹，最後連房子也能撞碎。"], "c": ["十個地方任你滾", "冰洞、糖果王國、冬季夜市。到了春來山坡，小心別融化。"], "looks": "十八種造型陪你滾", "privacy": "隱私權政策", "support": "說明與聯絡", "lang": "語言"}, "es": {"name": "Rolly Snowman", "who": "Reto de %@", "dare": "¿Puedes superarlo?", "say": "Esquívalos a todos y rueda", "go": "Aceptar el reto", "open": "Abrir el juego", "get": "Consíguelo en el App Store", "soon": "Muy pronto en iPhone", "none": "¿Tienes el juego y no se abre? Abre esta página en Safari.", "logo": ["Rolly", "Snowman"], "a": ["Engaña al yeti", "Pasa por debajo de la barra: el yeti que te persigue se la comerá."], "d": ["Cuidado con el sol", "Si te da mucho rato, te derrites. Escóndete a la sombra de un árbol o una roca."], "maps": ["Bosque nevado", "Aldea de montaña", "Cueva de hielo", "Estación de esquí", "Parque de atracciones", "País de los dulces", "Ciudad nevada", "Colina de primavera", "Pueblo termal", "Mercado de invierno"], "b": ["Crece y rómpelo todo", "Cuanta más nieve juntas, más grande eres. Primero rocas, luego árboles y al final casas enteras."], "c": ["Diez lugares por los que rodar", "Una cueva de hielo, un país de dulces, un mercado de invierno. Y en la colina de primavera, no te derritas."], "looks": "Dieciocho aspectos para rodar", "privacy": "Privacidad", "support": "Ayuda y contacto", "lang": "Idioma"}, "fr": {"name": "Rolly Snowman", "who": "Le défi de %@", "dare": "Tu peux faire mieux ?", "say": "Esquive-les tous et roule !", "go": "Relever le défi", "open": "Ouvrir le jeu", "get": "Télécharger dans l’App Store", "soon": "Bientôt sur iPhone", "none": "Tu as le jeu mais rien ne s’ouvre ? Ouvre cette page dans Safari.", "logo": ["Rolly", "Snowman"], "a": ["Piège le yéti", "Passe sous la barre : le yéti qui te poursuit, lui, va se cogner."], "d": ["Gare au soleil", "Trop de soleil et tu fonds. Cache-toi à l’ombre d’un arbre ou d’un rocher."], "maps": ["Forêt enneigée", "Village de montagne", "Grotte de glace", "Station de ski", "Fête foraine", "Pays des bonbons", "Ville enneigée", "Colline du printemps", "Village thermal", "Marché d’hiver"], "b": ["Grossis et casse tout", "Plus tu ramasses de neige, plus tu grossis. D’abord les rochers, puis les arbres, puis des maisons entières."], "c": ["Dix lieux à dévaler", "Une grotte de glace, un pays des bonbons, un marché d’hiver. Et sur la colline du printemps, ne fonds pas."], "looks": "Dix-huit tenues pour rouler", "privacy": "Confidentialité", "support": "Aide et contact", "lang": "Langue"}, "de": {"name": "Rolly Snowman", "who": "Herausforderung von %@", "dare": "Schaffst du mehr?", "say": "Weich allen aus und roll los!", "go": "Herausforderung annehmen", "open": "Spiel öffnen", "get": "Im App Store laden", "soon": "Bald für iPhone", "none": "Du hast das Spiel, aber nichts öffnet sich? Öffne diese Seite in Safari.", "logo": ["Rolly", "Snowman"], "a": ["Trickse den Yeti aus", "Roll unter der Stange durch, und der Yeti hinter dir knallt dagegen."], "d": ["Achtung, Sonne", "Zu lange in der Sonne, und du schmilzt. Versteck dich im Schatten von Bäumen und Felsen."], "maps": ["Verschneiter Wald", "Bergdorf", "Eishöhle", "Skigebiet", "Freizeitpark", "Süßigkeitenland", "Verschneite Stadt", "Frühlingshügel", "Thermalbad-Dorf", "Wintermarkt"], "b": ["Werde groß und zerleg alles", "Mit jedem Stück Schnee wirst du größer. Erst Felsen, dann Bäume, dann ganze Häuser."], "c": ["Zehn Orte zum Runterrollen", "Eine Eishöhle, ein Süßigkeitenland, ein Wintermarkt. Und am Frühlingshügel bloß nicht schmelzen."], "looks": "Achtzehn Looks zum Rollen", "privacy": "Datenschutz", "support": "Hilfe und Kontakt", "lang": "Sprache"}}, SELF = {"en": "English", "ko": "한국어", "ja": "日本語", "zh-Hant": "繁體中文", "es": "Español", "fr": "Français", "de": "Deutsch"};
-const $ = i => document.getElementById(i);
+const ALL = {"en": {"name": "Rolly Snowman", "who": "%@’s challenge", "dare": "Can you beat it?", "go": "Take the challenge", "get": "Get it on the App Store", "soon": "Coming soon to iPhone and iPad", "none": "Have the game but nothing opens? Open this page in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grow as you roll", "First rocks. Then trees. Then whole houses."], "p": ["One finger is all it takes", "He rolls all by himself. Just slide left and right to dodge."], "f": "They won’t leave you alone", "w": "Dress your snowman", "tabs": ["Looks", "Places"], "ways": ["Back", "Next"], "foes": [["Yeti", "See the red ring? Move! That’s where it lands."], ["Kid", "Throws a snowball, then giggles about it."], ["Mammoth", "Charges from the front, then from behind. Ten bumps and it keels over."], ["Hunter", "Aims his slingshot at you. Miss after miss turns him red."], ["Crow", "Snatches the scarf right off your neck."], ["Hare", "Runs off with the rocket carrot. Catch him and it’s yours."], ["Rival", "Rolls a ball full of stones and twigs your way."], ["Sun", "Stay in its light too long and you melt. Find some shade."]], "maps": ["Snowy Woods", "Mountain Village", "Ice Cave", "Ski Resort", "Funfair", "Candy Town", "Snowy City", "Spring Hill", "Hot Spring Town", "Winter Market"], "privacy": "Privacy", "support": "Help and contact", "lang": "Language"}, "ko": {"name": "데굴데굴 눈사람", "who": "%@의 도전장", "dare": "이길 수 있을까요?", "go": "도전 받기", "get": "앱스토어에서 받기", "soon": "곧 아이폰과 아이패드에서 만나요", "none": "게임이 있는데 안 열리면, 이 페이지를 Safari에서 열어 주세요.", "logo": ["데굴데굴", "눈사람"], "r": ["눈을 모으면 커져요", "바위, 나무, 나중엔 집까지 부숴요"], "p": ["손가락 하나면 돼요", "저절로 데굴데굴 굴러가요. 좌우로 밀어서 피하기만 하면 돼요."], "f": "방해꾼들이 가만두질 않아요", "w": "내 맘대로 꾸며요", "tabs": ["스킨", "맵"], "ways": ["이전", "다음"], "foes": [["설인", "빨간 원이 보이면 얼른 피해요. 그 자리로 덮쳐요."], ["꼬마", "눈덩이를 던져 놓고 킥킥 웃어요."], ["맘모스", "앞에서도 뒤에서도 돌진해요. 열 번 부딪혀야 쓰러져요."], ["사냥꾼", "새총으로 노려요. 자꾸 빗나가면 얼굴이 빨개져요."], ["까마귀", "두르고 있던 목도리를 홱 낚아채요."], ["토끼", "로켓 당근을 훔쳐 달아나요. 따라잡으면 내 거예요."], ["라이벌", "돌이랑 나뭇가지가 박힌 눈덩이를 굴려 보내요."], ["해님", "햇볕을 오래 쬐면 녹아요. 그늘로 쏙 숨어요."]], "maps": ["눈 덮인 숲", "산골 마을", "얼음 동굴", "스키장", "놀이공원", "과자 나라", "눈 오는 도시", "봄이 오는 언덕", "온천 마을", "겨울 야시장"], "privacy": "개인정보 처리방침", "support": "도움말과 문의", "lang": "언어"}, "ja": {"name": "ころりん雪だるま", "who": "%@さんからの挑戦状", "dare": "勝てるかな？", "go": "挑戦を受ける", "get": "App Storeで入手", "soon": "もうすぐiPhoneとiPadに登場", "none": "ゲームがあるのに開かないときは、このページをSafariで開いてください。", "logo": ["ころりん", "雪だるま"], "r": ["雪を集めて大きく", "岩、木、そして最後は家までこわせます"], "p": ["指1本でOK", "雪だるまは勝手に転がります。左右にすべらせてよけるだけ。"], "f": "じゃまものが次々やってくる", "w": "雪だるまを着せ替えよう", "tabs": ["スキン", "マップ"], "ways": ["前へ", "次へ"], "foes": [["イエティ", "赤い円が見えたらすぐよけて。そこに飛びかかってきます。"], ["ちびっこ", "雪玉を投げて、くすくす笑います。"], ["マンモス", "前からも後ろからも突進。10回ぶつかると、たおれます。"], ["ハンター", "パチンコでねらってきます。はずれ続けると顔がまっ赤に。"], ["カラス", "首のマフラーをさっとうばいます。"], ["ウサギ", "ロケットにんじんを持って逃走。追いつけば自分のもの。"], ["ライバル", "石と枝がささった雪玉を転がしてきます。"], ["おひさま", "長く日に当たると、とけてしまいます。日かげへ。"]], "maps": ["雪の森", "山の村", "氷のどうくつ", "スキー場", "遊園地", "おかしの国", "雪の街", "春の丘", "温泉の町", "冬の夜市"], "privacy": "プライバシーポリシー", "support": "ヘルプとお問い合わせ", "lang": "言語"}, "zh-Hant": {"name": "滾滾雪人", "who": "%@ 的挑戰書", "dare": "你贏得了嗎？", "go": "接受挑戰", "get": "在 App Store 下載", "soon": "即將登上 iPhone 與 iPad", "none": "裝了遊戲卻打不開？請用 Safari 開啟這個頁面。", "logo": ["滾滾", "雪人"], "r": ["越滾越大", "先撞岩石，再撞樹，最後連房子也撞碎"], "p": ["一根手指就能玩", "雪人會自己滾。你只要左右滑動閃開就好。"], "f": "搗蛋鬼不會放過你", "w": "打扮你的雪人", "tabs": ["造型", "地圖"], "ways": ["上一個", "下一個"], "foes": [["雪怪", "看到紅圈就快閃，牠會往那裡撲過來。"], ["小鬼", "丟完雪球，還在旁邊偷笑。"], ["長毛象", "從前面衝，也從後面衝。撞滿十次才會倒下。"], ["獵人", "用彈弓瞄準你。一直打不中，臉就氣紅了。"], ["烏鴉", "一把搶走你脖子上的圍巾。"], ["兔子", "偷了火箭紅蘿蔔就跑。追上牠就是你的。"], ["對手", "朝你滾來插滿石頭和樹枝的雪球。"], ["太陽", "曬太久就會融化，快躲進陰影裡。"]], "maps": ["白雪森林", "山中小村", "冰洞", "滑雪場", "遊樂園", "糖果王國", "飄雪城市", "春來山坡", "溫泉小鎮", "冬季夜市"], "privacy": "隱私權政策", "support": "說明與聯絡", "lang": "語言"}, "es": {"name": "Rolly Snowman", "who": "Reto de %@", "dare": "¿Puedes superarlo?", "go": "Aceptar el reto", "get": "Consíguelo en el App Store", "soon": "Muy pronto en iPhone y iPad", "none": "¿Tienes el juego y no se abre? Abre esta página en Safari.", "logo": ["Rolly", "Snowman"], "r": ["Rueda y crece", "Primero rocas, luego árboles y al final casas"], "p": ["Con un dedo basta", "Rueda solo. Desliza a izquierda y derecha para esquivar."], "f": "No te van a dejar en paz", "w": "Viste a tu muñeco", "tabs": ["Aspectos", "Lugares"], "ways": ["Anterior", "Siguiente"], "foes": [["Yeti", "¿Ves el círculo rojo? ¡Apártate! Ahí va a caer."], ["Niño", "Te lanza una bola de nieve y se ríe por lo bajo."], ["Mamut", "Embiste por delante y por detrás. Cae al décimo golpe."], ["Cazador", "Te apunta con el tirachinas. Si falla mucho, se pone rojo."], ["Cuervo", "Te arranca la bufanda del cuello."], ["Conejo", "Huye con la zanahoria cohete. Atrápalo y será tuya."], ["Rival", "Te lanza rodando una bola llena de piedras y ramas."], ["Sol", "Si te da mucho rato, te derrites. Busca una sombra."]], "maps": ["Bosque nevado", "Aldea de montaña", "Cueva de hielo", "Estación de esquí", "Parque de atracciones", "País de los dulces", "Ciudad nevada", "Colina de primavera", "Pueblo termal", "Mercado de invierno"], "privacy": "Privacidad", "support": "Ayuda y contacto", "lang": "Idioma"}, "fr": {"name": "Rolly Snowman", "who": "Le défi de %@", "dare": "Tu peux faire mieux ?", "go": "Relever le défi", "get": "Télécharger dans l’App Store", "soon": "Bientôt sur iPhone et iPad", "none": "Tu as le jeu mais rien ne s’ouvre ? Ouvre cette page dans Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grossis en roulant", "Les rochers, puis les arbres, puis les maisons"], "p": ["Un doigt suffit", "Il roule tout seul. Glisse à gauche et à droite pour esquiver."], "f": "Ils ne te lâcheront pas", "w": "Habille ton bonhomme", "tabs": ["Tenues", "Lieux"], "ways": ["Précédent", "Suivant"], "foes": [["Yéti", "Tu vois le cercle rouge ? Écarte-toi ! C’est là qu’il atterrit."], ["Gamin", "Il lance une boule de neige, puis il ricane."], ["Mammouth", "Il charge par-devant, puis par-derrière. Au dixième choc, il s’écroule."], ["Chasseur", "Il te vise au lance-pierre. À force de rater, il devient tout rouge."], ["Corbeau", "Il t’arrache l’écharpe du cou."], ["Lapin", "Il file avec la carotte fusée. Rattrape-le et elle est à toi."], ["Rival", "Il fait rouler vers toi une boule pleine de cailloux et de branches."], ["Soleil", "Trop de soleil et tu fonds. Vite, à l’ombre !"]], "maps": ["Forêt enneigée", "Village de montagne", "Grotte de glace", "Station de ski", "Fête foraine", "Pays des bonbons", "Ville enneigée", "Colline du printemps", "Village thermal", "Marché d’hiver"], "privacy": "Confidentialité", "support": "Aide et contact", "lang": "Langue"}, "de": {"name": "Rolly Snowman", "who": "Herausforderung von %@", "dare": "Schaffst du mehr?", "go": "Herausforderung annehmen", "get": "Im App Store laden", "soon": "Bald für iPhone und iPad", "none": "Du hast das Spiel, aber nichts öffnet sich? Öffne diese Seite in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Roll dich groß", "Erst Felsen, dann Bäume, dann ganze Häuser"], "p": ["Ein Finger genügt", "Er rollt von allein. Wisch nach links und rechts, um auszuweichen."], "f": "Sie lassen dich nicht in Ruhe", "w": "Zieh deinen Schneemann an", "tabs": ["Looks", "Orte"], "ways": ["Zurück", "Weiter"], "foes": [["Yeti", "Roter Kreis? Weg da! Genau dort landet er."], ["Knirps", "Wirft einen Schneeball und kichert dann."], ["Mammut", "Stürmt von vorn und von hinten. Nach zehn Stößen fällt es um."], ["Jäger", "Zielt mit der Schleuder auf dich. Trifft er nie, läuft er rot an."], ["Krähe", "Reißt dir den Schal vom Hals."], ["Hase", "Haut mit der Raketenkarotte ab. Fang ihn, dann gehört sie dir."], ["Rivale", "Rollt dir eine Kugel voller Steine und Zweige entgegen."], ["Sonne", "Zu lange im Licht, und du schmilzt. Ab in den Schatten."]], "maps": ["Verschneiter Wald", "Bergdorf", "Eishöhle", "Skigebiet", "Freizeitpark", "Süßigkeitenland", "Verschneite Stadt", "Frühlingshügel", "Thermalbad-Dorf", "Wintermarkt"], "privacy": "Datenschutz", "support": "Hilfe und Kontakt", "lang": "Sprache"}}, SELF = {"en": "English", "ko": "한국어", "ja": "日本語", "zh-Hant": "繁體中文", "es": "Español", "fr": "Français", "de": "Deutsch"};
+const $ = i => document.getElementById(i), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const make = (t, o = {}, ...kids) => { const e = Object.assign(document.createElement(t), o); e.append(...kids); return e; };
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* The page's own choice in the address first, then what the phone speaks. */
 function pick() {
   const own = new URLSearchParams(location.search).get("lang"); if (Object.hasOwn(ALL, own)) return own;
@@ -158,7 +230,7 @@ function pick() {
 let lang = pick(), T = ALL[lang]; if (new URLSearchParams(location.search).has("card")) document.body.className = "card";
 /* What the game wrote behind the #. It never leaves the phone. */
 function read() {
-  const p = decodeURIComponent(location.hash.slice(1)).split(".");
+  let p; try { p = decodeURIComponent(location.hash.slice(1)).split("."); } catch { return null; }
   if (p.length !== 3 || !/^\d{1,6}$/.test(p[0]) || !/^\d{1,3}$/.test(p[1])) return null;
   try {
     const b = atob(p[2].replace(/-/g, "+").replace(/_/g, "/")), n = new TextDecoder("utf-8", {fatal: true}).decode(Uint8Array.from(b, c => c.charCodeAt(0))).replace(/[\n\r\u0085\u2028\u2029]/g, " ").replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu, "").trim();
@@ -170,34 +242,182 @@ function read() {
     return {name, metres: m, skin: +p[1] >= 1 && +p[1] <= 18 ? +p[1] : 1, raw: p.join(".")};
   } catch { return null; }
 }
+/* Each sentence stays whole and starts a line of its own when it no longer fits. */
+const tell = (e, t) => e.replaceChildren(...t.split(/(?<=[.?!。？！])\s*(?=\S)/).flatMap((s, i) => i ? [/^(ja|zh)/.test(lang) ? "" : " ", make("span", {textContent: s})] : [make("span", {textContent: s})]));
 const who = n => T.who.split("%@").join(n);
+
 /* The name as on the first screen of the game: plain, white, the phone's own heaviest face. One line on a wide page and two on a phone, as large as there is room. */
-const flat = matchMedia("(min-aspect-ratio: 4/5)");
+const flat = matchMedia("(min-aspect-ratio:19/20)"), low = matchMedia("(min-aspect-ratio:61/32)"), mid = matchMedia("(min-aspect-ratio:3/5)");
 function logo() {
-  const box = $("logo"), one = flat.matches, lines = (one ? [T.logo.join(" ")] : T.logo).map(t => { const e = document.createElement("span"); e.className = "l"; e.setAttribute("aria-hidden", "true"); e.textContent = t; return e; });
+  const box = $("logo"), one = flat.matches, lines = (one ? [T.logo.join(" ")] : T.logo).map(t => { const e = make("span", {className: "l", textContent: t}); e.setAttribute("aria-hidden", "true"); return e; });
   box.setAttribute("aria-label", T.name); box.replaceChildren(...lines); large();
 }
 function large() {
-  const box = $("logo"), lines = [...box.children]; if (box.hidden || !lines.length) return; box.style.fontSize = "100px"; const wide = Math.max(...lines.map(e => e.offsetWidth)) || 400, one = lines.length < 2;
-  box.style.fontSize = Math.min(innerWidth * (one ? .55 : .80) / wide * 100, $("hero").offsetHeight * (one ? .17 : .125), one ? 168 : 150) + "px";
+  brag(); const box = $("logo"), lines = [...box.children]; if (box.hidden || !lines.length) return; box.style.fontSize = "100px"; const wide = Math.max(...lines.map(e => e.offsetWidth)) || 400, one = lines.length < 2;
+  box.style.fontSize = Math.min(innerWidth * (one ? .5 : mid.matches ? .56 : .74) / wide * 100, $("hero").offsetHeight * (one ? innerHeight < 520 ? .112 : .16 : .1), one ? 160 : 150) + "px";
 }
+/* A long way has to fit too. */
+function brag() { const b = $("big"); if ($("dare").hidden) return; b.style.fontSize = ""; const r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect().width, room = $("dare").clientWidth - parseFloat(getComputedStyle($("dare")).paddingLeft) * 2; if (w > room) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * room / w + "px"; }
 flat.addEventListener("change", logo); addEventListener("resize", large);
+
+/* A film that goes round for ever. Each one carries a little of its next round at the end, so a second player can take over in step
+   while the first still moves: a single one would stand still for a moment every time it began again. It only plays while it can be seen. */
+const reels = [];
+function reel(box, url, tail = .6) {
+  let now = 0, seen = false, due = 0, lead = .05, two = null, asked = false, gone = false;
+  const raise = v => { for (const x of two) x.style.zIndex = x === v ? 2 : 0; };
+  const begin = v => new Promise((ok, no) => v.play().then(() => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => ok()) : ok(), no));
+  const plan = () => { clearTimeout(due); if (!tail) return; const a = two[now]; if (seen && a.duration) due = setTimeout(turn, Math.max(0, a.duration - tail - lead - a.currentTime) * 1000); };
+  const turn = () => {
+    const a = two[now], b = two[1 - now], end = a.duration - tail; if (!seen) return; if (end - lead - a.currentTime > .06) return plan();      // the network held it up
+    if (b.currentTime) b.currentTime = 0;
+    begin(b).then(() => { if (!seen) return; lead = clamp(lead + (a.currentTime - end - b.currentTime) * .7, 0, tail * .7); raise(b); now = 1 - now; setTimeout(() => { if (two[now] !== a) { a.pause(); a.currentTime = 0; } }, 150); plan(); }, () => {});
+  };
+  const go = () => { if (seen && two) begin(two[now]).then(() => { raise(two[now]); plan(); }, () => {}); };
+  const me = {
+    go, see(s) { if (s === seen) return; seen = s; if (!two) return; if (s) go(); else { clearTimeout(due); for (const v of two) v.pause(); } },
+    async bring() {      // whole, so that it never waits for the network half way
+      if (asked) return; asked = true; let src = url; try { const r = await fetch(url); if (r.ok) src = URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "video/mp4"})); } catch {}
+      if (gone) return;
+      two = (tail ? [0, 1] : [0]).map(() => { const v = make("video", {muted: true, defaultMuted: true, playsInline: true, preload: "auto", loop: !tail, src, tabIndex: -1}); v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); v.style.zIndex = 0; return v; });
+      box.append(...two); go();
+    },
+    drop() { gone = true; me.see(false); if (two) for (const v of two) v.remove(); if (two) URL.revokeObjectURL(two[0].src); two = null; reels.splice(reels.indexOf(me), 1); }
+  };
+  reels.push(me); return me;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) reels.forEach(r => r.go()); });
+/* A phone that saves its battery starts films only after a touch. */
+addEventListener("touchend", () => reels.forEach(r => r.go()), {once: true, passive: true});
+function watch(box, r, part = .1, from = box) {
+  if (calm) return;
+  new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); r.bring(); } }, {rootMargin: "100% 0px"}).observe(from);
+  new IntersectionObserver(s => r.see(s.at(-1).intersectionRatio >= part), {threshold: [0, part]}).observe(box);
+}
+
+/* First screen. */
+let front = null;
+function cover() {
+  const kind = low.matches ? "low" : flat.matches ? "wide" : mid.matches ? "mid" : "tall"; if (calm || read() || front && front.kind === kind) return;
+  if (front) front.drop(); front = reel($("cover"), `cover-28235dbc/${kind}.mp4`); front.kind = kind; front.here = front.bring(); front.see(scrollY < innerHeight);
+}
+for (const m of [low, flat, mid]) m.addEventListener("change", cover);
+
+/* The finger rolls him. The pictures come in from the network coarse to fine, and only the ones around the present one are kept unpacked. */
+const roll = (() => {
+  const box = $("roll"), stage = $("stage"), film = $("film"), pen = film.getContext("2d"), gauge = $("gauge"), full = gauge.firstElementChild, marks = [...gauge.querySelectorAll("img")];
+  let share = 0, broad = innerWidth, set = null, files = [], open = new Map(), cur = 0, drawn = -1, busy = false, last = 0, asked = false, spin = 0;
+  const kinds = {tall: {dir: i => `rollt-3d8ec15e/${i}.webp`, n: 126, w: 720, h: 1445, at: [13, 35, 58]}, mid: {dir: i => `rollm-f939cedf/${i}.webp`, n: 126, w: 1040, h: 1387, at: [13, 35, 58]}, wide: {dir: i => `rollw-1efb45b6/${i}.webp`, n: 126, w: 1440, h: 977, at: [15, 37, 60]}};
+  const name = i => String(i).padStart(3, "0");
+  function choose() {
+    const s = flat.matches ? kinds.wide : mid.matches ? kinds.mid : kinds.tall; if (s === set) return; set = s; spin++; files = []; for (const b of open.values()) b.close?.(); open = new Map(); drawn = -1; film.width = s.w; film.height = s.h;
+    $("still").src = s.dir(name(calm ? s.at[2] - 3 : 0)); if (asked) bring();
+  }
+  async function bring() {
+    asked = true; if (calm) return; const my = spin, s = set, order = [], had = new Set(); for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < s.n; i += step) if (!had.has(i)) { had.add(i); order.push(i); }
+    const one = async () => { while (order.length && my === spin) { const i = order.shift(); try { const r = await fetch(s.dir(name(i))); if (r.ok && my === spin) { files[i] = await r.blob(); wake(); } } catch {} } };
+    await Promise.all([one(), one(), one(), one()]);
+  }
+  const REACH = 9; let working = 0;
+  function unpack(mid, way) {
+    for (const [i, b] of open) if (Math.abs(i - mid) > REACH + 3 && b.close) { b.close(); open.delete(i); }
+    for (let d = 0; d <= REACH && working < 3; d++) for (const i of d ? [mid + d * way, mid - d * way] : [mid]) if (working < 3 && files[i] && !open.has(i)) {
+      const my = spin; open.set(i, {}); working++;
+      createImageBitmap(files[i]).then(b => { working--; if (my === spin) { open.set(i, b); wake(); } else b.close(); }, () => { working--; if (my === spin) open.delete(i); });
+    }
+    if (![...open.values()].some(b => b.close)) for (let d = REACH + 1; d < set.n && working < 1; d++) for (const i of [mid - d, mid + d]) if (working < 1 && files[i] && !open.has(i)) { const my = spin; open.set(i, {}); working++; createImageBitmap(files[i]).then(b => { working--; if (my === spin) { open.set(i, b); wake(); } else b.close(); }, () => { working--; }); }
+  }
+  function draw(want) {
+    let best = -1; for (const [i, b] of open) if (b.close && (best < 0 || Math.abs(i - want) < Math.abs(best - want))) best = i;
+    if (best >= 0 && best !== drawn) { pen.drawImage(open.get(best), 0, 0, set.w, set.h); drawn = best; }
+    return best === want;
+  }
+  function step(t) {
+    const r = box.getBoundingClientRect(), h = stage.offsetHeight, dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (innerWidth === broad) share = r.top <= 0 && r.bottom >= h ? -r.top / Math.max(1, r.height - h) : 0;
+    if (r.top > innerHeight * 1.02 || r.bottom < 0) { busy = false; return; }
+    const come = clamp((innerHeight - r.top) / innerHeight), p = clamp(-r.top / Math.max(1, r.height - h)), goal = clamp((come * .05 + p * .95) / .70) * (set.n - 1);
+    cur += (goal - cur) * (1 - Math.exp(-dt * 13)); if (Math.abs(goal - cur) < .04) cur = goal;
+    const want = Math.round(cur); unpack(want, goal >= cur ? 1 : -1); const there = draw(want);
+    stage.style.setProperty("--round", clamp(r.top / 90) * 40 + "px");
+    const [a, b, c] = set.at, k = want < a ? want / a * .24 : want < b ? .24 + (want - a) / (b - a) * .34 : want < c ? .58 + (want - b) / (c - b) * .34 : .92 + clamp((want - c) / 8) * .08;
+    full.style.clipPath = `inset(0 ${(1 - Math.max(.035, k)) * 100}% 0 0 round 99px)`; marks.forEach((m, i) => m.classList.toggle("on", want >= set.at[i]));
+    const told = 1 - clamp((p - .55) / .06); $("told").style.opacity = told; stage.style.setProperty("--told", told); const veil = clamp((p - .67) / .052); $("white").style.opacity = veil;
+    if (cur !== goal || !there || working) requestAnimationFrame(step); else busy = false;
+  }
+  function wake() { if (!busy && !calm) { busy = true; last = performance.now(); requestAnimationFrame(step); } }
+  if (calm) { full.style.clipPath = "none"; marks.forEach(m => m.classList.add("on")); }
+  choose(); addEventListener("scroll", wake, {passive: true}); addEventListener("resize", () => {
+    choose(); if (innerWidth !== broad) { broad = innerWidth; if (share > 0 && share < 1 && !calm) scrollTo({top: scrollY + box.getBoundingClientRect().top + share * (box.offsetHeight - stage.offsetHeight), behavior: "instant"}); }      // turned round, he is still where he was
+    wake();
+  });
+  return {bring, wake};
+})();
+
+/* Everybody who is after him. */
+const FOES = ["yeti", "kid", "mammoth", "hunter", "crow", "hare", "rival", "sunny"], cards = $("cards");
+for (const n of FOES) {
+  const film = make("div", {className: "film"}, make("img", {src: `foe-44ac53f5/${n}.webp`, alt: "", width: 720, height: 960, loading: "lazy"})); film.setAttribute("aria-hidden", "true");
+  cards.append(make("li", {}, film, make("h3"), make("p"))); watch(film, reel(film, `foe-44ac53f5/${n}.mp4`), .35, cards);
+}
+const wide = () => { const [a, b] = cards.children; return b.offsetLeft - a.offsetLeft; };
+const ends = () => { $("back").setAttribute("aria-disabled", cards.scrollLeft < 8); $("next").setAttribute("aria-disabled", cards.scrollLeft > cards.scrollWidth - cards.clientWidth - 8); };
+const page = d => cards.scrollBy({left: d * wide() * Math.max(1, Math.floor(cards.clientWidth / wide()) - 1), behavior: calm ? "auto" : "smooth"});
+$("back").onclick = () => page(-1); $("next").onclick = () => page(1); cards.addEventListener("scroll", ends, {passive: true}); addEventListener("resize", ends); ends();
+
+/* The real thing. */
+for (const n of ["pad", "phone"]) { const box = document.querySelector(`.${n} .film`); watch(box, reel(box, `play-d9fe5d0c/${n}.mp4`, 0), .3); }
+
+/* The wardrobe: a place, the light it stands in, and what he wears. */
+const LIGHT = [1, 2, 3, 1, 3, 0, 3, 1, 0, 3], INK = new Set([1, 5]), SKY = ["#7bc1ee", "#fca894", "#263d7f", "#7bc1ee", "#5c4d99", "#fcc2d6", "#161940", "#86cdf4", "#45407d", "#161d4a"],
+  GROUND = ["#d5ecff", "#e4d9ef", "#b9c3f7", "#d5ecff", "#d6c9f7", "#ede1ff", "#8ca1fe", "#e2f7f9", "#c5bcf0", "#b2b8e9"];
+const body = $("body"), world = $("world"); let skin = 1, place = 0, opened = false;
+const plate = z => `world-9e679eeb/${mid.matches ? "w" : "t"}${z}.webp`, him = (k, z) => `him-87bbb158/${LIGHT[z]}-${k}.webp`;
+const ready = async src => { const m = make("img", {src, alt: ""}); try { await m.decode(); } catch {} return m; };
+let turnW = 0, turnH = 0;
+async function setPlace(z) {
+  place = z; const my = ++turnW, m = await ready(plate(z)); if (my !== turnW) return; const was = [...world.querySelectorAll(":scope>img")];
+  $("he").before(m); m.offsetWidth; m.className = "on"; $("dress").classList.toggle("light", INK.has(z)); $("dress").style.backgroundColor = SKY[z]; setTimeout(() => was.forEach(w => w.remove()), 520); bars();
+}
+async function setSkin(k, hop) {
+  const same = k === skin; skin = k; const my = ++turnH, m = await ready(him(k, place)); if (my !== turnH) return; const was = [...body.children];
+  body.append(m); if (same) m.offsetWidth; else m.style.transition = "none"; m.className = "on"; if (same) setTimeout(() => was.forEach(w => w.remove()), 420); else was.forEach(w => w.remove());
+  if (hop && !calm) jump();
+}
+function jump() { body.getAnimations().forEach(a => a.cancel()); body.animate([{transform: "scale(1.07,.9)"}, {transform: "translateY(-7%) scale(.965,1.05)", offset: .34, easing: "ease-in"}, {transform: "scale(1.05,.94)", offset: .66, easing: "ease-out"}, {transform: "none"}], {duration: 460, easing: "ease-out"}); }
+function mark(row, i) { [...row.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); const b = row.children[i]; if (!row.hidden) row.scrollTo({left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth"}); }
+function wear(k) { setSkin(k, true); mark($("looks"), k - 1); }
+function stand(z) { setPlace(z); setSkin(skin, false); mark($("places"), z); }
+for (let k = 1; k <= 18; k++) { const b = make("button", {type: "button"}, make("img", {src: `head-19342c66/${k}.webp`, alt: "", width: 176, height: 176, loading: "lazy"})); b.setAttribute("aria-label", k); b.onclick = () => wear(k); $("looks").append(b); }
+for (let z = 0; z < 10; z++) { const b = make("button", {type: "button"}, make("img", {src: `world-9e679eeb/s${z}.webp`, alt: "", width: 208, height: 148, loading: "lazy"}), make("span")); b.onclick = () => stand(z); $("places").append(b); }
+function tab(i, focus) { for (const k of [0, 1]) { const b = $("tab" + k); b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; if (k === i && focus) b.focus(); } $("tabs").classList.toggle("two2", i === 1); $("looks").hidden = i === 1; $("places").hidden = i === 0; mark(i ? $("places") : $("looks"), i ? place : skin - 1); }
+$("tab0").onclick = () => tab(0); $("tab1").onclick = () => tab(1); $("tabs").addEventListener("keydown", e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); tab($("looks").hidden ? 0 : 1, true); } });
+/* A swipe on the slope puts on the next one, as in the game; a tap makes him hop. */
+{ let from = null; const area = $("dress");
+  area.addEventListener("pointerdown", e => { from = e.target.closest(".tray") ? null : [e.clientX, e.clientY]; });
+  area.addEventListener("pointercancel", () => { from = null; });
+  area.addEventListener("pointerup", e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) { const d = dx < 0 ? 1 : -1; if ($("looks").hidden) stand((place + d + 10) % 10); else wear((skin + d + 17) % 18 + 1); } else if (Math.hypot(dx, dy) < 8 && e.target.closest(".he") && !calm) jump(); }); }
+new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); opened = true; skin = 0; setPlace(place); setSkin(1, false); mark($("looks"), 0); mark($("places"), place); } }, {rootMargin: "120% 0px"}).observe($("dress"));
+mid.addEventListener("change", () => { if (opened) setPlace(place); show(); });
+
 function show() {
   let c = null; try { c = read(); } catch {}
-  document.documentElement.lang = lang; document.title = c ? who(c.name) : T.name; $("name").textContent = T.name;
-  $("logo").hidden = !!c; logo(); $("dare").hidden = !c; $("hero").classList.toggle("dared", !!c);
-  if (c) { $("who").textContent = who(c.name); $("big").textContent = c.metres.toLocaleString(lang); const s = document.createElement("small"); s.textContent = "m"; $("big").append(s); $("ask").textContent = T.dare; }
-  /* A challenge shows who sent it; otherwise the everyday one stands in front of everybody who is after him. */
-  $("him").hidden = !c; if (c) $("him").src = `him-eb8b3cb8/${c.skin}.webp`; $("tall").src = c ? "hill.4cb3fc24.webp" : "tall.aceaceab.webp"; $("wide").srcset = c ? "hill.4cb3fc24.webp" : "wide.d5cbdd16.webp";
+  document.documentElement.lang = lang; document.title = c ? who(c.name) : T.name; $("name").textContent = $("bar0").textContent = T.name;
+  $("logo").hidden = !!c; logo(); $("dare").hidden = !c; $("hero").classList.toggle("dared", !!c); $("field").hidden = !c;
+  if (c) {      // a challenge shows who sent it
+    $("who").textContent = who(c.name); $("big").replaceChildren(c.metres.toLocaleString(lang), make("small", {textContent: "m"})); $("ask").textContent = T.dare; if (front) front.see(false);
+    $("field").replaceChildren(make("div", {className: "world"}, make("img", {src: plate(0), alt: "", className: "on"}), make("div", {className: "he"}, make("img", {src: him(c.skin, 0), alt: "", className: "on"})))); brag();
+  } else { cover(); if (front) front.see(scrollY < innerHeight); }
   const g = $("go"); g.hidden = !c && !STORE; g.textContent = c ? T.go : T.get; g.href = c ? "degul://#" + c.raw : STORE || "#";
-  $("soon").hidden = !g.hidden; $("soon").textContent = $("later").textContent = T.soon; $("later").hidden = !!STORE; $("get").hidden = !STORE; $("get").textContent = T.get; $("get").href = STORE || "#";
+  $("soon").hidden = !g.hidden; $("soon").textContent = $("later").textContent = T.soon; $("later").hidden = !!STORE; $("get").hidden = !STORE; $("get").textContent = $("bar1").textContent = T.get; $("get").href = $("bar1").href = STORE || "#"; $("bar").hidden = !STORE;
   note(c && !STORE ? T.soon : "", !!c);
-  $("say").textContent = T.say; for (const k of ["a", "b", "c", "d"]) { $(k + 0).textContent = T[k][0]; $(k + 1).textContent = T[k][1]; }
-  $("strip").querySelectorAll("figcaption").forEach((f, i) => f.textContent = T.maps[i]);
-  $("looks").textContent = T.looks; $("support").textContent = T.support; $("privacy").textContent = T.privacy; $("lang").setAttribute("aria-label", T.lang);
+  $("r0").textContent = T.r[0]; $("r1").textContent = T.r[1]; $("f0").textContent = T.f; $("p0").textContent = T.p[0]; tell($("p1"), T.p[1]); $("w0").textContent = T.w;
+  [...cards.children].forEach((li, i) => { li.children[1].textContent = T.foes[i][0]; tell(li.children[2], T.foes[i][1]); });
+  $("back").setAttribute("aria-label", T.ways[0]); $("next").setAttribute("aria-label", T.ways[1]); $("tab0").textContent = T.tabs[0]; $("tab1").textContent = T.tabs[1]; [...$("places").children].forEach((b, i) => { b.lastChild.textContent = T.maps[i]; });
+  [...$("looks").children].forEach((b, i) => b.setAttribute("aria-label", `${T.tabs[0]} ${i + 1}`));
+  $("support").textContent = T.support; $("privacy").textContent = T.privacy; $("lang").setAttribute("aria-label", T.lang);
   for (const i of ["support", "privacy"]) $(i).href = `${i}/?lang=${lang}`;
 }
-function note(t, store = true) { const n = $("note"); n.textContent = t; if (STORE && store) { const a = document.createElement("a"); a.href = STORE; a.textContent = T.get; n.append(t ? " " : "", a); } }
+function note(t, store = true) { const n = $("note"); n.textContent = t; if (STORE && store) n.append(t ? " " : "", make("a", {href: STORE, textContent: T.get})); }
 /* Still here a while after the tap: most likely an app's own browser that does not open games. */
 let wait;
 $("go").addEventListener("click", () => { if (!$("go").href.startsWith("degul:")) return; clearTimeout(wait); wait = setTimeout(() => { if (!document.hidden) note(T.none); }, 3000); });
@@ -205,44 +425,32 @@ for (const e of ["pagehide", "blur"]) addEventListener(e, () => clearTimeout(wai
 document.addEventListener("visibilitychange", () => clearTimeout(wait));
 for (const l in ALL) $("lang").add(new Option(SELF[l], l, false, l === lang));
 $("lang").addEventListener("change", e => { lang = e.target.value; T = ALL[lang]; const u = new URL(location); u.searchParams.set("lang", lang); history.replaceState(null, "", u); show(); });
-for (let i = 0; i < 10; i++) { const f = document.createElement("figure"), m = new Image(640, 1037); m.loading = "lazy"; m.alt = ""; m.src = `map-53ecac31/${i}.webp`; f.append(m, document.createElement("figcaption")); $("strip").append(f); }
-for (let i = 1; i <= 18; i++) { const m = new Image(602, 756); m.loading = "lazy"; m.alt = ""; m.src = `him-eb8b3cb8/${i}.webp`; $("row").append(m); }
-addEventListener("hashchange", show); show();
 
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
-if (!calm) for (let i = 0; i < 18; i++) {
-  const f = document.createElement("i"), d = 3 + Math.random() * 7; f.className = "flake"; f.setAttribute("aria-hidden", "true");
-  f.style.cssText = `left:${Math.random() * 100}%;width:${d}px;height:${d}px;opacity:${.55 + d / 22};--x:${Math.random() * 80 - 40}px;animation-duration:${14 - d + Math.random() * 6}s;animation-delay:-${Math.random() * 18}s`; $("hero").append(f);
+/* The phone's own bars take the colour of what lies under them; the way to the store stays at hand once the first one is out of sight. */
+const PAGE = "#f6fafe";
+/* What lies at a height of the screen, and how far down in it that is. */
+function at(y) { for (const i of ["foes", "roll", "dress", "play", "end"]) { const r = $(i).getBoundingClientRect(), g = i === "dress" ? 30 : 0; /* not before its round corners are past */ if (r.top + g <= y && r.bottom - g > y) return [i, i === "roll" ? (y - Math.max(0, r.top)) / $("stage").offsetHeight : (y - r.top) / r.height]; } return scrollY < innerHeight ? ["hero", y / innerHeight] : ["", 0]; }
+/* The bars go white together with the picture, a sixth at a time. */
+function mist(o) { const k = Math.round(o * 6) / 6, from = [214, 199, 224], to = [246, 250, 254]; return `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * k)).join(", ")})`; }
+function tint(y) {
+  const [i, f] = at(y); if (i === "hero") return f > .5 ? "#e2f0fd" : $("logo").hidden ? SKY[0] : "#2a7fdb";
+  if (i === "roll") return $("white").style.opacity > 0 ? mist($("white").style.opacity) : f < .3 ? $("told").style.opacity > .5 ? "#cf5b55" : "#de796d" : "#d6c7e0"; if (i === "dress") return f < .45 ? SKY[place] : GROUND[place]; return PAGE;
 }
-/* The wardrobe. */
-const row = $("row"), room = ["#8fcaf2", "#ffc2a6", "#cdbdf5", "#ffc0d2", "#a9e0cf", "#ffdb8f"]; let at = -1;
-function fit() {
-  const mid = innerWidth / 2; let best = 1e9, who = 0;
-  [...row.children].forEach((m, i) => { const w = m.offsetWidth, x = m.offsetLeft - row.offsetLeft - row.scrollLeft + w / 2, d = Math.abs(x - mid) / w; if (d < best) { best = d; who = i; } m.style.transform = `scale(${1 - Math.min(1, d) * .34})`; });
-  if (who !== at) { at = who; document.documentElement.style.setProperty("--room", room[who % room.length]); }
+/* Safari looks at a strip only once, so a new colour needs a new strip. */
+const strips = {}; function strip(i, c) { if (strips[i] === c) return; strips[i] = c; const e = make("div", {className: "edge", id: i}); e.setAttribute("aria-hidden", "true"); e.style.backgroundColor = c; $(i).replaceWith(e); }
+function bars() {
+  const up = tint(2), low = tint(innerHeight - 3);
+  strip("top", up); strip("low", low);
+  const m = document.querySelector("meta[name=theme-color]"); if (m.content !== up) m.content = up;
+  if (front) front.see(scrollY < innerHeight && $("dare").hidden);
+  if (STORE) $("bar").classList.toggle("on", scrollY > innerHeight * .9 && $("end").getBoundingClientRect().top > innerHeight * .75 && !($("dress").getBoundingClientRect().top < innerHeight * .8 && $("dress").getBoundingClientRect().bottom > innerHeight * .5));
 }
-let owed = false; const refit = () => { if (!owed) { owed = true; requestAnimationFrame(() => { owed = false; fit(); }); } };
-row.addEventListener("scroll", refit, {passive: true}); addEventListener("resize", refit); fit();
-/* A clip is fetched whole a screen before it is reached, so it never waits for the network half way, and it only plays while it can be seen; not at all for those who want things still.
-   Two players take turns, the next one melting in over the end of the last: a single one would stand still for a tenth of a second each time it began again. */
-const clips = [...document.querySelectorAll("video")];
-if (calm) for (const v of clips) { v.controls = true; v.loop = true; v.removeAttribute("aria-hidden"); }
-else {
-  const reel = v => {
-    const own = v.getAttribute("src"), w = v.cloneNode(); let now = v, seen = false, ready = false, due = 0; w.removeAttribute("poster"); w.className = "off"; w.muted = v.muted = true; v.after(w);
-    const show = () => { w.className = now === w ? "" : "off"; };
-    const play = () => { if (seen && ready) { show(); now.play().catch(() => {}); } }, stop = () => { clearTimeout(due); due = 0; for (const p of [v, w]) p.pause(); if (now === v) rest(w); else rest(v); };
-    const rest = p => { p.pause(); if (p.readyState) p.currentTime = 0; };
-    const turn = () => { due = 0; if (!seen) return; const old = now; now = old === v ? w : v; now.play().then(() => { show(); setTimeout(() => { if (old !== now) rest(old); }, 520); }).catch(() => {}); };
-    for (const p of [v, w]) { p.addEventListener("timeupdate", () => { const left = p.duration - p.currentTime; if (p === now && !due && !p.paused && left < 1.3) due = setTimeout(turn, Math.max(0, left - .6) * 1000); }); p.addEventListener("ended", () => { if (p === now && !due) turn(); }); }
-    const as = url => { v.src = w.src = url; w.preload = "auto"; ready = true; play(); }; v.onerror = () => { v.onerror = null; as(own); };
-    return {see: s => { seen = s; s ? play() : stop(); }, bring: async () => { try { const r = await fetch(own); if (!r.ok) throw r.status; as(URL.createObjectURL(new Blob([await r.arrayBuffer()], {type: "video/mp4"}))); } catch { as(own); } }};
-  };
-  const reels = new Map(clips.map(v => [v.parentNode, reel(v)]));
-  const ahead = new IntersectionObserver(s => { for (const e of s) if (e.isIntersecting) { ahead.unobserve(e.target); reels.get(e.target).bring(); } }, {rootMargin: "120% 0px"});
-  const eye = new IntersectionObserver(s => { for (const e of s) reels.get(e.target).see(e.isIntersecting); }, {rootMargin: "10% 0px"});
-  for (const f of reels.keys()) { ahead.observe(f); eye.observe(f); }
-}
+let owed = false; addEventListener("scroll", () => { if (!owed) { owed = true; requestAnimationFrame(() => { owed = false; bars(); }); } }, {passive: true});
+addEventListener("hashchange", show); show(); bars();
+/* The first screen first; then what comes right after it. */
+const later = () => { let on = false; const go = () => { if (!on) { on = true; roll.bring(); } }; if (scrollY > 0) return go(); addEventListener("scroll", go, {once: true, passive: true}); Promise.resolve(front && front.here).then(go, go); };
+if (document.readyState === "complete") later(); else addEventListener("load", later);
+roll.wake();
 </script>
 </body>
 </html>
