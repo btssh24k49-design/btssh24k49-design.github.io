@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#2a7fdb">
 <meta property="og:type" content="website">
 <meta property="og:title" content="데굴데굴 눈사람 · Rolly Snowman">
-<meta property="og:description" content="도전장이 왔어요! 이길 수 있을까요? · You've been challenged!">
+<meta property="og:description" content="방해꾼들을 피해서 어디까지 굴러갈까? · Dodge them all. Keep rolling!">
 <meta property="og:image" content="https://btssh24k49-design.github.io/degul/card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box;margin:0}
-:root{--ink:#142130;--soft:#4c5f76;--snow:#f6fafe;--night:#1b2354;--red:#d3222f;--side:max(22px,calc(env(safe-area-inset-left) + 8px),calc(env(safe-area-inset-right) + 8px),calc(50vw - 590px));--bar:#2a7fdb}
+:root{--ink:#142130;--soft:#4c5f76;--snow:#f6fafe;--night:#1b2354;--red:#d3222f;--side:max(22px,calc(env(safe-area-inset-left) + 8px),calc(env(safe-area-inset-right) + 8px),calc(50vw - 590px));--bar:#2a7fdb;--sheet:44px}
 html{background:var(--snow)}
 body{background:var(--snow);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang TC","Noto Sans KR","Segoe UI",sans-serif;color:var(--ink);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -41,15 +41,17 @@ h2{font-size:clamp(39px,10.6vw,76px);font-weight:800;letter-spacing:-.045em;line
 /* On a tall phone there is more sky than the film has: its upper edge melts into the same blue. */
 .cover::before{content:"";position:absolute;z-index:3;left:0;right:0;top:-1px;height:9%;background:linear-gradient(#2a7fdb,transparent)}
 .hero::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:9%;background:linear-gradient(transparent,#e2f0fd);pointer-events:none}
-.logo{position:absolute;z-index:2;left:0;right:0;top:max(18px,calc(env(safe-area-inset-top) + 14px),3.1svh);text-align:center;font-size:20vw;font-weight:900;letter-spacing:-.045em;line-height:1.06;white-space:nowrap}
+.title{position:absolute;z-index:2;left:0;right:0;top:max(18px,calc(env(safe-area-inset-top) + 14px),3.1svh);text-align:center}
+.logo{font-size:20vw;font-weight:900;letter-spacing:-.045em;line-height:1.06;white-space:nowrap}
 :lang(en) .logo,:lang(es) .logo,:lang(fr) .logo,:lang(de) .logo{line-height:.98}
 .logo .l{display:block;width:max-content;margin:0 auto;text-indent:-.045em;animation:drop .7s cubic-bezier(.3,1.4,.5,1) backwards}
 .logo .l+.l{animation-delay:.08s}
 @keyframes drop{from{transform:translateY(-190px)}}
+.line{margin-top:clamp(8px,1.3svh,14px);padding:0 20px;font-size:clamp(17px,4.7vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.35;text-wrap:balance}
 .foot{position:absolute;z-index:4;left:0;right:0;bottom:max(20px,calc(env(safe-area-inset-bottom) + 8px),3.2svh);display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 20px}
 .go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:99px;background:var(--ink);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.015em;text-decoration:none;text-align:center;transition:transform .15s ease-out}
 .go:active{transform:scale(.96)}.go:focus-visible{border-radius:99px}
-.soon{font-size:clamp(17px,1.6vw,27px);font-weight:700;letter-spacing:-.02em;text-align:center;color:var(--ink)}
+.soon{font-size:clamp(17px,2.4vw,27px);font-weight:700;letter-spacing:-.02em;text-align:center;color:var(--ink)}
 .note{color:var(--ink);font-size:15px;font-weight:600;line-height:1.45;text-align:center;max-width:23em;text-wrap:balance}.note:empty{display:none}.note a{color:inherit}
 /* A friend's challenge: the metres in the sky, and who rolled them on the slope. */
 .dare{position:absolute;z-index:2;left:0;right:0;top:max(40px,calc(env(safe-area-inset-top) + 20px),6svh);padding:0 20px;text-align:center}
@@ -63,21 +65,22 @@ h2{font-size:clamp(39px,10.6vw,76px);font-weight:800;letter-spacing:-.045em;line
 .card .foot,.card .roll,.card main>section,.card .end{display:none}      /* ?card: the picture for link previews, taken at 1200 x 630 */
 
 /* The finger rolls him: a sheet that comes up over the first screen, stands still, and shows one picture after another. */
-.roll{position:relative;z-index:1;height:460vh}      /* its last 100 run under the next part, which comes up while everything is white */
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#d5c8e2;color:#fff;border-radius:var(--round,40px) var(--round,40px) 0 0;isolation:isolate}
+.roll{position:relative;z-index:1;height:460vh}      /* its last 130 run under the next part, which comes up over his white belly */
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#e6daf5;color:#fff;border-radius:var(--round,40px) var(--round,40px) 0 0;isolation:isolate}
+@media (hover:none) and (orientation:portrait) and (max-width:600px){.stage::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;top:calc(100vh - 96px);top:calc(100dvh - 96px);background:linear-gradient(rgba(231,217,243,0),rgba(231,217,243,.16) 22px,rgba(231,217,243,.64) 54px,#e7d9f3 84px)}}      /* Safari paints the strip under its bar in one colour (see `strips`): the picture goes over into it */
 .stage canvas,.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.stage::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:44%;background:linear-gradient(#cf5b55,rgba(209,94,87,.92) 42%,rgba(214,104,96,.62) 68%,rgba(221,120,108,0));opacity:var(--told,1)}      /* the glow of the evening sky: snowy roofs go by behind white words */
+.stage::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:34%;background:linear-gradient(#d9523d,rgba(222,88,67,.86) 34%,rgba(232,104,82,.46) 66%,rgba(247,132,106,0));opacity:var(--told,1)}      /* the glow of the evening sky: snowy roofs go by behind white words */
 .told{position:absolute;z-index:2;left:0;right:0;top:max(46px,calc(env(safe-area-inset-top) + 28px),7svh);padding:0 20px;text-align:center;opacity:var(--told,1)}
-.told p{margin-top:8px;font-size:clamp(17px,2.5vw,27px);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.told p{margin-top:8px;font-size:clamp(17px,2.9vw,27px);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 /* The gauge of the game: snow fills it, and what it reaches breaks. */
 .gauge{position:relative;width:min(70vw,340px);height:12px;margin:44px auto 0;border-radius:99px;background:rgba(255,255,255,.34)}
 .gauge i{position:absolute;inset:0;border-radius:99px;background:#fff;transform-origin:0 50%;clip-path:inset(0 calc(100% - var(--full,0)*100%) 0 0 round 99px)}
-.gauge img{position:absolute;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;padding:7px;border-radius:50%;background:#f0c4bd;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background-color .2s}
+.gauge img{position:absolute;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;padding:7px;border-radius:50%;background:#ffd6c9;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background-color .2s}
 .gauge img.on{background:#fff;transform:scale(1.14)}
 .white{position:absolute;inset:0;z-index:3;background:var(--snow);opacity:var(--white,0);pointer-events:none}
 
 /* Everybody who is after him, one card each. */
-.foes{position:relative;z-index:1;margin-top:-100vh;padding:clamp(40px,8vw,72px) 0 clamp(64px,10vw,120px)}
+.foes{position:relative;z-index:1;margin-top:-130vh;padding:clamp(40px,8vw,72px) 0 clamp(64px,10vw,120px)}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--side)}
 .head h2{max-width:11em}
 .ways{display:none;gap:10px;flex:none;padding-bottom:10px}
@@ -93,38 +96,51 @@ h2{font-size:clamp(39px,10.6vw,76px);font-weight:800;letter-spacing:-.045em;line
 .film>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .film .under{z-index:0}.film .over{z-index:1}
 .cards h3{margin-top:18px;font-size:24px;font-weight:800;letter-spacing:-.035em}
-.cards p span,.play p span{display:inline-block}
+.cards p span,.play p span,.line span,.told p span{display:inline-block}
 .play .film>*{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}      /* no rim of the still picture round the film */
 .cards p{margin-top:5px;font-size:17px;line-height:1.45;letter-spacing:-.012em;color:var(--soft);max-width:19em;text-wrap:pretty}
 
 /* The real thing, on the two devices it runs on. */
-.play{position:relative;z-index:1;margin:0 12px;border-radius:44px;background:var(--night);color:#fff;padding:clamp(52px,8vw,96px) clamp(20px,5vw,80px) clamp(44px,7vw,88px);overflow:hidden;overflow:clip}
-.play p{margin-top:14px;font-size:clamp(17px,1.8vw,24px);line-height:1.5;letter-spacing:-.012em;color:#c5cdf0;max-width:24em;text-wrap:pretty}
-.two{position:relative;margin:36px auto 0;max-width:600px;aspect-ratio:1/1.12}
+.play{position:relative;z-index:1;border-radius:var(--sheet) var(--sheet) 0 0;background:var(--night);color:#fff;padding:clamp(60px,9vw,104px) var(--side) 0;overflow:hidden;overflow:clip}
+.play p{margin-top:14px;font-size:clamp(17px,2.6vw,24px);line-height:1.5;letter-spacing:-.012em;color:#c5cdf0;max-width:24em;text-wrap:pretty}
+.two{position:relative;margin:36px auto 0}
 .pad,.phone{position:absolute;background:#05070d}
-.pad{right:0;top:0;width:82%;aspect-ratio:.76305;padding:2.9%;border-radius:6.4%/4.8%;box-shadow:0 0 0 1.5px #39427c,0 30px 70px rgba(4,7,30,.5)}
-.phone{left:0;bottom:0;width:38%;aspect-ratio:.4796;padding:1.35%;border-radius:17.6%/8.2%;box-shadow:0 0 0 1.5px #4a548f,0 24px 60px rgba(4,7,30,.62)}
+.pad{display:none;right:0;top:0;width:82%;aspect-ratio:.76305;padding:2.9%;border-radius:6.4%/4.8%;box-shadow:0 0 0 1.5px #39427c,0 30px 70px rgba(4,7,30,.5)}
+/* On a phone there is one device, large, standing behind the edge of the next sheet. */
+.phone{position:relative;width:min(68vw,320px);margin:0 auto calc(var(--sheet)*-.5);aspect-ratio:.4796;padding:min(2.42vw,11.4px);border-radius:17.6%/8.2%;box-shadow:0 0 0 1.5px #4a548f,0 24px 60px rgba(4,7,30,.62)}
+@media (min-width:760px){
+ .play{padding-bottom:calc(clamp(44px,7vw,88px) + var(--sheet))}
+ .two{max-width:600px;aspect-ratio:1/1.12}.pad{display:block}
+ .phone{position:absolute;left:0;bottom:0;width:38%;margin:0;padding:1.35%}
+}
 .pad .film,.phone .film{width:100%;height:100%;-webkit-mask-image:-webkit-radial-gradient(white,black)}
 .pad .film{border-radius:4%/3%}.phone .film{border-radius:15.4%/7.1%}
 @media (min-width:900px){
- .play{margin:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;padding-left:max(48px,calc(50vw - 614px));padding-right:max(48px,calc(50vw - 614px))}
+ .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px}
  .two{width:100%;margin:0 0 0 auto}
 }
 
 /* The wardrobe of the game: he stands on one of the slopes, and everything he can wear lies in front of him. */
-.dress{position:relative;z-index:1;touch-action:pan-y;margin-top:clamp(64px,10vw,120px);height:100vh;height:100svh;min-height:600px;max-height:1080px;overflow:hidden;border-radius:44px;isolation:isolate;background:#5d4d97;color:#fff;transition:color .3s}
+@property --air{syntax:"<color>";inherits:true;initial-value:#fcc2d6}
+@property --ground{syntax:"<color>";inherits:true;initial-value:#ede1ff}
+@media (hover:none) and (orientation:portrait) and (max-width:600px){.dress .world::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--sheet) + 64px);background:linear-gradient(transparent,var(--ground,#ede1ff) 60px)}}      /* and here as well: over into the strip under the bar of Safari */
+.dress{position:relative;z-index:1;touch-action:pan-y;margin-top:calc(var(--sheet)*-1);height:calc(100vh + var(--sheet));height:calc(100svh + var(--sheet));min-height:644px;max-height:1124px;overflow:hidden;border-radius:var(--sheet) var(--sheet) 0 0;isolation:isolate;background:var(--air,#fcc2d6);color:#fff;transition:color .3s,--air var(--fade,.45s) linear,--ground var(--fade,.45s) linear}
 .dress.light{color:var(--ink)}
 .world{position:absolute;left:50%;top:0;height:100%;min-width:100%;aspect-ratio:1080/1800;transform:translateX(-50%)}
-.world>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s}
+.world>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% var(--rise,30%);opacity:0;transition:opacity .45s}
 .world>img.on{opacity:1}
+.act{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
 .he{position:absolute;aspect-ratio:640/807;height:47%;left:50%;top:20.6%;transform:translateX(-34.2%)}
 .he img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s}.he img.on{opacity:1}
 .he div{position:absolute;inset:0;transform-origin:34.2% 95.7%;touch-action:pan-y;cursor:pointer}
 .dress h2{font-size:min(clamp(36px,10vw,76px),8.6svh);position:absolute;z-index:2;left:0;right:0;top:max(34px,6svh);padding:0 20px;text-align:center}
-.tray{position:absolute;z-index:3;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));margin:auto;max-width:620px;padding:12px 0 12px;border-radius:34px;overflow:hidden;color:var(--ink);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 12px 36px rgba(12,22,60,.18)}
+/* bulbs and poles do not run through the words */
+.dress h2::before{content:"";position:absolute;z-index:-1;inset:-38px max(4%,50% - 330px) -34px;background:radial-gradient(closest-side,var(--air,#fcc2d6) 35%,transparent);transition:opacity .3s}.dress.away h2::before{opacity:0}
+.tray{position:absolute;z-index:3;left:12px;right:12px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--sheet));margin:auto;max-width:620px;padding:12px 0 12px;border-radius:34px;overflow:hidden;color:var(--ink);background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 12px 36px rgba(12,22,60,.18)}
+@media (hover:none) and (orientation:portrait) and (max-width:600px){.tray{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 1px 12px rgba(12,28,60,.09);bottom:calc(max(16px,env(safe-area-inset-bottom)) + var(--sheet))}}      /* its shadow ends before the strip begins */
 .tabs{position:relative;display:flex;margin:0 12px;padding:3px;border-radius:99px;background:rgba(20,33,48,.10)}
 .tabs button{position:relative;z-index:1;flex:1;min-height:38px;font-size:16px;font-weight:700;letter-spacing:-.02em}
-.tabs button:focus-visible{border-radius:99px}
+.tabs button:focus-visible{border-radius:99px}.tabs small{margin-left:.4em;font-size:.86em;font-weight:600;color:#51647b}
 .tabs::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:99px;background:#fff;box-shadow:0 1px 5px rgba(12,22,60,.16);transition:transform .38s cubic-bezier(.3,1.15,.4,1)}
 .tabs.two2::before{transform:translateX(100%)}
 .pick{touch-action:pan-x pan-y;display:flex;gap:8px;overflow-x:auto;padding:12px 14px 2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -136,15 +152,26 @@ h2{font-size:clamp(39px,10.6vw,76px);font-weight:800;letter-spacing:-.045em;line
 .looks button[aria-pressed=true]{background:#fff}.looks button[aria-pressed=true]::after{content:"";position:absolute;inset:0;border-radius:22px;box-shadow:inset 0 0 0 3px var(--ink)}
 .places button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;top:0;height:74px;border-radius:18px;box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--ink)}
 .pick button:focus-visible{border-radius:22px;outline-offset:-3px}
+@media (max-width:389px){.looks button{width:68px;height:68px}.looks img{width:60px;height:60px}}
+.head2{display:flex;align-items:center;gap:12px;margin:0 12px}.head2 .tabs{flex:1;margin:0}
+.head2>button{display:none;flex:none;width:44px;height:44px;border-radius:50%;background:rgba(20,33,48,.10);place-items:center;transition:opacity .2s,transform .15s}.head2>button:active{transform:scale(.93)}.head2>button:focus-visible{border-radius:50%}.head2>button[aria-disabled=true]{opacity:.38;cursor:default}
+.head2 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover) and (pointer:fine) and (min-width:760px){.head2>button{display:grid}}
+@media (min-width:1180px) and (min-height:520px){.tray{max-width:900px}}
 @media (prefers-reduced-transparency:reduce){.tray{background:#f2f6fb;-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-.end{position:relative;z-index:1;background:var(--snow);text-align:center;padding:clamp(84px,13vw,150px) 22px max(26px,env(safe-area-inset-bottom))}
-.end .icon{width:128px;height:128px;margin:0 auto;border-radius:29px;box-shadow:0 18px 40px rgba(22,62,120,.24)}
-.end b{display:block;margin:24px 0 10px;font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:-.045em}
-.end .go{margin-top:16px}
-footer{margin-top:clamp(84px,12vw,130px);display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;align-items:center;font-size:15px;font-weight:600;color:var(--soft)}
+/* The end: he has shaken them all off. They lie in the snow, and he rolls away between the lights of the market. */
+.end{position:relative;z-index:1;margin-top:calc(var(--sheet)*-1);height:calc(100vh + var(--sheet));height:calc(100svh + var(--sheet));min-height:calc(600px + var(--sheet));max-height:calc(1080px + var(--sheet));overflow:hidden;border-radius:var(--sheet) var(--sheet) 0 0;isolation:isolate;background:#161d4a;color:#fff;text-align:center}
+.bye{position:absolute;z-index:0;left:50%;bottom:0;height:calc(100% - var(--sheet));min-width:100%;aspect-ratio:1080/1800;transform:translateX(-50%)}
+.bye>*,.bye img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.bye::after{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:clamp(56px,11svh,110px);background:linear-gradient(#161d4a,rgba(22,29,74,.72) 38%,rgba(22,29,74,0));pointer-events:none}      /* the picture comes out of the night, without an edge */
+@media (hover:none) and (orientation:portrait) and (max-width:600px){.end::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:64px;background:linear-gradient(rgba(178,184,233,0),#b2b8e9 60px);pointer-events:none}}
+.last{position:absolute;z-index:2;left:0;right:0;margin-top:var(--sheet);top:max(34px,5.4svh);padding:0 20px}
+.last b{display:block;font-size:min(clamp(40px,11.4vw,84px),9.6svh);font-weight:900;letter-spacing:-.045em;line-height:1.08}
+.last .soon{margin-top:8px;color:#fff}.last .go{margin-top:clamp(14px,2.4svh,24px);background:#fff;color:var(--ink)}
+footer{position:absolute;z-index:2;left:0;right:0;bottom:max(12px,env(safe-area-inset-bottom));padding:0 16px;display:flex;flex-wrap:wrap-reverse;gap:0 20px;justify-content:center;align-items:center;font-size:15px;font-weight:600;color:var(--ink)}
 footer a{color:inherit;text-decoration:none;padding:12px 0}footer a:hover{text-decoration:underline;text-underline-offset:4px}
-select{font:inherit;color:inherit;background:#e6eef7;border:0;border-radius:99px;padding:10px 14px}
+select{font:inherit;color:inherit;background:rgba(255,255,255,.5);border:0;border-radius:99px;padding:10px 14px}
 
 /* Once the game is out: a small bar that keeps the way to it at hand. */
 .bar{position:fixed;z-index:8;left:50%;bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 10px;border-radius:99px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 10px 34px rgba(12,22,60,.2);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.3,1.1,.4,1);visibility:hidden}
@@ -154,32 +181,33 @@ select{font:inherit;color:inherit;background:#e6eef7;border:0;border-radius:99px
 @media (min-aspect-ratio:3/5){
  .cover{aspect-ratio:1280/1520}
  .world{aspect-ratio:2000/1125}
- .he{height:55%;top:20%}
+ .he{height:55%;top:20%}.end{max-height:calc(1400px + var(--sheet))}.bye>*,.bye img{object-position:50% 75%}
  .hero .world{top:10%}.hero .he{height:45%;top:29.6%}
 }
 @media (min-aspect-ratio:19/20){
+ .bye{aspect-ratio:2000/1125;height:100%}.bye>*,.bye img{object-position:50% 60%}
  .cover{aspect-ratio:1920/1120}
- .logo{top:max(26px,5svh)}
+ .title{top:max(26px,4.4svh)}.line{font-size:clamp(17px,1.75vw,29px)}
  .told{top:max(22px,3.6svh)}.told h2{font-size:clamp(40px,7.4svh,68px)}.told p{margin-top:5px;font-weight:700}.gauge{margin-top:46px}
 }
 /* Flatter than that the crow would lose his head: a film of its own, with everybody in one long row. */
 @media (min-aspect-ratio:61/32){.cover{aspect-ratio:2016/960}}
-@media (min-width:1180px){.cards p{font-size:19px}.cards h3{font-size:27px}}
-@media (max-height:700px){.dress{min-height:560px}}
+@media (min-width:760px){.cards p{font-size:19px}.cards h3{font-size:27px}}
+@media (max-height:700px){.dress{min-height:604px}}
 @media (max-width:389px){.soon{font-size:15px}}
-@media (max-height:620px){.he{height:43%;top:19.4%}}
+@media (max-height:620px){.he{height:43%;top:19.4%}.end{min-height:calc(540px + var(--sheet))}.bye>*,.bye img{object-position:50% 100%}.last{top:22px}.last b{font-size:min(38px,11.4vw)}.last .soon{margin-top:4px}.last .go{min-height:46px;margin-top:10px}}
 /* A phone lying on its side. */
 @media (max-height:519px){
- .hero{min-height:0}.foot{bottom:max(12px,env(safe-area-inset-bottom))}.logo{top:12px}
+ :root{--sheet:32px}.soon{font-size:15px}.hero{min-height:0}.foot{bottom:max(9px,env(safe-area-inset-bottom))}.title{top:10px}.line{margin-top:2px;font-size:15px}
  .dared .dare{top:50%;left:max(24px,env(safe-area-inset-left));right:50vw;padding:0;transform:translateY(-68%)}.dared .dare strong{font-size:min(13vw,26svh)}.dared .dare::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -50px;background:radial-gradient(closest-side,rgba(123,193,238,.96) 30%,rgba(123,193,238,0))}.dared .dare p{font-size:18px}.dared .dare span{padding:6px 14px;font-size:15px;margin-top:4px}
- .dared .foot{left:max(24px,env(safe-area-inset-left));right:50vw;padding:0}.dared .go{min-height:48px}.hero .he{left:73%;height:74%;top:13%}
+ .dared .foot{left:max(24px,env(safe-area-inset-left));right:50vw;padding:0}.dared .go{min-height:48px}.dared .field{right:-46%}.hero .he{height:74%;top:13%}
  .foes h2,.play h2{font-size:34px}
  .told{top:50%;left:var(--side);right:auto;width:31vw;padding:0;text-align:left;transform:translateY(-50%)}.told h2{font-size:clamp(26px,3.9vw,38px)}.told p{font-size:15px}.gauge{width:min(27vw,240px);margin:32px 0 0}.gauge img{width:38px;height:38px;margin:-19px 0 0 -19px;padding:6px}
  .stage::before{height:100%;background:linear-gradient(rgba(207,91,85,1),rgba(212,102,94,.4) 9%,rgba(221,120,108,0) 26%),linear-gradient(90deg,rgba(207,91,85,.92),rgba(209,94,87,.86) calc(var(--side) + 17vw),rgba(212,100,92,.62) calc(var(--side) + 25vw),rgba(217,112,102,.2) calc(var(--side) + 32vw),rgba(221,120,108,0) calc(var(--side) + 38vw))}.stage canvas,.still{object-position:50% 62%}
- .foes{padding-top:30px}.cards{padding-top:20px}.cards li{width:clamp(180px,56svh,236px)}.cards .film{border-radius:26px}.cards h3{margin-top:12px;font-size:20px}.cards p{font-size:15px}
- .play{margin:0 calc(var(--side) - 10px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:24px 32px;border-radius:36px}.play p{font-size:15px;margin-top:8px}.two{width:min(78svh,40vw);margin:0}
- .end{padding-top:56px}.end .icon{width:96px;height:96px;border-radius:22px}.end b{margin-top:16px;font-size:34px}footer{margin-top:40px}
- .dress{min-height:270px}.he{left:25%;height:74%;top:15%}.dress h2{font-size:clamp(21px,3.2vw,31px);left:46vw;right:max(20px,env(safe-area-inset-right));top:12%}.tray{left:46vw;right:max(20px,env(safe-area-inset-right));bottom:11%}
+ .foes{padding-top:30px}.cards{padding-top:20px}.cards li{width:clamp(180px,52svh,236px)}.cards .film{border-radius:26px;aspect-ratio:1}.cards h3{margin-top:12px;font-size:20px}.cards p{font-size:15px}
+ .play{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;padding:32px var(--side) calc(28px + var(--sheet))}.play p{font-size:15px;margin-top:8px}.two{width:min(78svh,40vw);margin:0;aspect-ratio:1/1.12}.pad{display:block}.phone{position:absolute;left:0;bottom:0;width:38%;margin:0;padding:1.35%}
+ .end{height:calc(100svh + 84px + var(--sheet));min-height:calc(354px + var(--sheet))}.bye>*,.bye img{object-position:50% 58%}.last{top:16px}.last b{font-size:32px}.last .soon{margin-top:2px;font-size:15px}.last .go{min-height:44px;margin-top:10px;font-size:16px}
+ .dress{min-height:314px}.dress .world{left:25%;min-width:150%;--rise:10%}.he{height:74%;top:15%}.dress h2{font-size:clamp(21px,3.2vw,31px);left:46vw;right:max(20px,env(safe-area-inset-right));top:12%}.tray{left:46vw;right:max(20px,env(safe-area-inset-right));bottom:calc(9% + var(--sheet))}
 }
 @media (max-height:300px){.dared .dare{transform:translateY(-73%)}.dared .dare p{font-size:16px}.dared .dare strong{font-size:min(12vw,23svh)}.dared .dare span{margin-top:4px}.dared .foot{bottom:10px;gap:7px}.dared .go{min-height:44px}}
 @media (prefers-reduced-motion:reduce){.logo .l{animation:none}.roll{height:auto}.foes{margin-top:0}.go,.gauge img,.tabs::before,.bar,.pick button{transition:none}.stage{position:relative;height:100svh}}
@@ -190,34 +218,35 @@ select{font:inherit;color:inherit;background:#e6eef7;border:0;border-radius:99px
 <main>
 <div class="open">
 <header class="hero" id="hero">
-<div class="cover" id="cover" aria-hidden="true"><picture><source media="(min-aspect-ratio:61/32)" srcset="cover-28235dbc/low.webp"><source media="(min-aspect-ratio:19/20)" srcset="cover-28235dbc/wide.webp"><source media="(min-aspect-ratio:3/5)" srcset="cover-28235dbc/mid.webp"><img src="cover-28235dbc/tall.webp" alt="" width="1080" height="1930" fetchpriority="high"></picture></div>
+<div class="cover" id="cover" aria-hidden="true"><picture><source media="(min-aspect-ratio:61/32)" srcset="cover-d0d91005/low.webp"><source media="(min-aspect-ratio:19/20)" srcset="cover-d0d91005/wide.webp"><source media="(min-aspect-ratio:3/5)" srcset="cover-d0d91005/mid.webp"><img src="cover-d0d91005/tall.webp" alt="" width="1080" height="1930" fetchpriority="high"></picture></div>
 <div class="field" id="field" hidden></div>
-<h1 class="logo" id="logo" aria-label="Rolly Snowman"></h1>
+<div class="title" id="title"><h1 class="logo" id="logo" aria-label="Rolly Snowman"></h1><p class="line" id="line"></p></div>
 <div class="dare" id="dare" hidden><p id="who"></p><strong id="big"></strong><span id="ask"></span></div>
 <div class="foot"><a class="go" id="go" href="degul://" hidden></a><p class="soon" id="soon">Coming soon to iPhone and iPad</p><p class="note" id="note" role="status"></p></div>
 </header>
 <section class="roll" id="roll"><div class="stage" id="stage">
 <img class="still" id="still" alt=""><canvas id="film" aria-hidden="true"></canvas>
 <div class="told" id="told"><h2 id="r0"></h2><p id="r1"></p>
-<div class="gauge" id="gauge" aria-hidden="true"><i></i><img src="mark/rock.f54cfa2f.webp" alt="" width="120" height="120" style="left:24%"><img src="mark/tree.4a8e514e.webp" alt="" width="120" height="120" style="left:58%"><img src="mark/house.1d38c666.webp" alt="" width="120" height="120" style="left:92%"></div></div>
+<div class="gauge" id="gauge" aria-hidden="true"><i></i><img src="mark/rock.f54cfa2f.webp" alt="" width="120" height="120" style="left:24%"><img src="mark/tree.4a8e514e.webp" alt="" width="120" height="120" style="left:58%"><img src="mark/house.1d38c666.webp" alt="" width="120" height="120" style="left:calc(100% - 23px)"></div></div>
 <div class="white" id="white"></div>
 </div></section>
 </div>
 <section class="foes" id="foes"><div class="head"><h2 id="f0"></h2><div class="ways"><button type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 <ul class="cards" id="cards"></ul></section>
 <section class="play" id="play"><div><h2 id="p0"></h2><p id="p1"></p></div>
-<div class="two" aria-hidden="true"><div class="pad"><div class="film"><img src="play-d9fe5d0c/pad.webp" alt="" loading="lazy" width="820" height="1094"></div></div><div class="phone"><div class="film"><img src="play-d9fe5d0c/phone.webp" alt="" loading="lazy" width="500" height="1084"></div></div></div></section>
+<div class="two" aria-hidden="true"><div class="pad"><div class="film"><img src="play-392c7382/pad.webp" alt="" loading="lazy" width="820" height="1094"></div></div><div class="phone"><div class="film"><img src="play-392c7382/phone.webp" alt="" loading="lazy" width="500" height="1084"></div></div></div></section>
 <section class="dress" id="dress"><div class="world" id="world"><div class="he" id="he"><div id="body"></div></div></div>
 <h2 id="w0"></h2>
-<div class="tray"><div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="tab0" aria-controls="looks" aria-selected="true"></button><button type="button" role="tab" id="tab1" aria-controls="places" aria-selected="false" tabindex="-1"></button></div>
+<div class="tray"><div class="head2"><button type="button" id="left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" id="tab0" aria-controls="looks" aria-selected="true"></button><button type="button" role="tab" id="tab1" aria-controls="places" aria-selected="false" tabindex="-1"></button></div><button type="button" id="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <div class="pick looks" id="looks" role="tabpanel" aria-labelledby="tab0"></div><div class="pick places" id="places" role="tabpanel" aria-labelledby="tab1" hidden></div></div></section>
 </main>
-<div class="end" id="end"><img class="icon" src="icon.png" alt="" width="128" height="128"><b id="name">Rolly Snowman</b><a class="go" id="get" href="#" hidden></a><p class="soon" id="later"></p>
+<div class="end" id="end"><div class="bye" id="bye" aria-hidden="true"><picture><source media="(min-aspect-ratio:19/20)" srcset="end-b992ef9a/wide.webp"><img src="end-b992ef9a/tall.webp" alt="" loading="lazy" width="1080" height="1800"></picture></div>
+<div class="last"><b id="name">Rolly Snowman</b><p class="soon" id="later"></p><a class="go" id="get" href="#" hidden></a><button type="button" class="go" id="send" hidden></button></div>
 <footer><a id="support" href="support/">Help and contact</a><a id="privacy" href="privacy/">Privacy</a><select id="lang" aria-label="Language"></select></footer></div>
 <div class="bar" id="bar" hidden><img src="icon.png" alt="" width="36" height="36"><span id="bar0"></span><a class="go" id="bar1" href="#"></a></div>
 <script>
 const STORE = "";   // the App Store address, once the game is out
-const ALL = {"en": {"name": "Rolly Snowman", "who": "%@’s challenge", "dare": "Can you beat it?", "go": "Take the challenge", "get": "Get it on the App Store", "soon": "Coming soon to iPhone and iPad", "none": "Have the game but nothing opens? Open this page in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grow as you roll", "First rocks. Then trees. Then whole houses."], "p": ["One finger is all it takes", "He rolls all by himself. Just slide left and right to dodge."], "f": "They won’t leave you alone", "w": "Dress your snowman", "tabs": ["Looks", "Places"], "ways": ["Back", "Next"], "foes": [["Yeti", "See the red ring? Move! That’s where it lands."], ["Kid", "Throws a snowball, then giggles about it."], ["Mammoth", "Charges from the front, then from behind. Ten bumps and it keels over."], ["Hunter", "Aims his slingshot at you. Miss after miss turns him red."], ["Crow", "Snatches the scarf right off your neck."], ["Hare", "Runs off with the rocket carrot. Catch him and it’s yours."], ["Rival", "Rolls a ball full of stones and twigs your way."], ["Sun", "Stay in its light too long and you melt. Find some shade."]], "maps": ["Snowy Woods", "Mountain Village", "Ice Cave", "Ski Resort", "Funfair", "Candy Town", "Snowy City", "Spring Hill", "Hot Spring Town", "Winter Market"], "privacy": "Privacy", "support": "Help and contact", "lang": "Language"}, "ko": {"name": "데굴데굴 눈사람", "who": "%@의 도전장", "dare": "이길 수 있을까요?", "go": "도전 받기", "get": "앱스토어에서 받기", "soon": "곧 아이폰과 아이패드에서 만나요", "none": "게임이 있는데 안 열리면, 이 페이지를 Safari에서 열어 주세요.", "logo": ["데굴데굴", "눈사람"], "r": ["눈을 모으면 커져요", "바위, 나무, 나중엔 집까지 부숴요"], "p": ["손가락 하나면 돼요", "저절로 데굴데굴 굴러가요. 좌우로 밀어서 피하기만 하면 돼요."], "f": "방해꾼들이 가만두질 않아요", "w": "내 맘대로 꾸며요", "tabs": ["스킨", "맵"], "ways": ["이전", "다음"], "foes": [["설인", "빨간 원이 보이면 얼른 피해요. 그 자리로 덮쳐요."], ["꼬마", "눈덩이를 던져 놓고 킥킥 웃어요."], ["맘모스", "앞에서도 뒤에서도 돌진해요. 열 번 부딪혀야 쓰러져요."], ["사냥꾼", "새총으로 노려요. 자꾸 빗나가면 얼굴이 빨개져요."], ["까마귀", "두르고 있던 목도리를 홱 낚아채요."], ["토끼", "로켓 당근을 훔쳐 달아나요. 따라잡으면 내 거예요."], ["라이벌", "돌이랑 나뭇가지가 박힌 눈덩이를 굴려 보내요."], ["해님", "햇볕을 오래 쬐면 녹아요. 그늘로 쏙 숨어요."]], "maps": ["눈 덮인 숲", "산골 마을", "얼음 동굴", "스키장", "놀이공원", "과자 나라", "눈 오는 도시", "봄이 오는 언덕", "온천 마을", "겨울 야시장"], "privacy": "개인정보 처리방침", "support": "도움말과 문의", "lang": "언어"}, "ja": {"name": "ころりん雪だるま", "who": "%@さんからの挑戦状", "dare": "勝てるかな？", "go": "挑戦を受ける", "get": "App Storeで入手", "soon": "もうすぐiPhoneとiPadに登場", "none": "ゲームがあるのに開かないときは、このページをSafariで開いてください。", "logo": ["ころりん", "雪だるま"], "r": ["雪を集めて大きく", "岩、木、そして最後は家までこわせます"], "p": ["指1本でOK", "雪だるまは勝手に転がります。左右にすべらせてよけるだけ。"], "f": "じゃまものが次々やってくる", "w": "雪だるまを着せ替えよう", "tabs": ["スキン", "マップ"], "ways": ["前へ", "次へ"], "foes": [["イエティ", "赤い円が見えたらすぐよけて。そこに飛びかかってきます。"], ["ちびっこ", "雪玉を投げて、くすくす笑います。"], ["マンモス", "前からも後ろからも突進。10回ぶつかると、たおれます。"], ["ハンター", "パチンコでねらってきます。はずれ続けると顔がまっ赤に。"], ["カラス", "首のマフラーをさっとうばいます。"], ["ウサギ", "ロケットにんじんを持って逃走。追いつけば自分のもの。"], ["ライバル", "石と枝がささった雪玉を転がしてきます。"], ["おひさま", "長く日に当たると、とけてしまいます。日かげへ。"]], "maps": ["雪の森", "山の村", "氷のどうくつ", "スキー場", "遊園地", "おかしの国", "雪の街", "春の丘", "温泉の町", "冬の夜市"], "privacy": "プライバシーポリシー", "support": "ヘルプとお問い合わせ", "lang": "言語"}, "zh-Hant": {"name": "滾滾雪人", "who": "%@ 的挑戰書", "dare": "你贏得了嗎？", "go": "接受挑戰", "get": "在 App Store 下載", "soon": "即將登上 iPhone 與 iPad", "none": "裝了遊戲卻打不開？請用 Safari 開啟這個頁面。", "logo": ["滾滾", "雪人"], "r": ["越滾越大", "先撞岩石，再撞樹，最後連房子也撞碎"], "p": ["一根手指就能玩", "雪人會自己滾。你只要左右滑動閃開就好。"], "f": "搗蛋鬼不會放過你", "w": "打扮你的雪人", "tabs": ["造型", "地圖"], "ways": ["上一個", "下一個"], "foes": [["雪怪", "看到紅圈就快閃，牠會往那裡撲過來。"], ["小鬼", "丟完雪球，還在旁邊偷笑。"], ["長毛象", "從前面衝，也從後面衝。撞滿十次才會倒下。"], ["獵人", "用彈弓瞄準你。一直打不中，臉就氣紅了。"], ["烏鴉", "一把搶走你脖子上的圍巾。"], ["兔子", "偷了火箭紅蘿蔔就跑。追上牠就是你的。"], ["對手", "朝你滾來插滿石頭和樹枝的雪球。"], ["太陽", "曬太久就會融化，快躲進陰影裡。"]], "maps": ["白雪森林", "山中小村", "冰洞", "滑雪場", "遊樂園", "糖果王國", "飄雪城市", "春來山坡", "溫泉小鎮", "冬季夜市"], "privacy": "隱私權政策", "support": "說明與聯絡", "lang": "語言"}, "es": {"name": "Rolly Snowman", "who": "Reto de %@", "dare": "¿Puedes superarlo?", "go": "Aceptar el reto", "get": "Consíguelo en el App Store", "soon": "Muy pronto en iPhone y iPad", "none": "¿Tienes el juego y no se abre? Abre esta página en Safari.", "logo": ["Rolly", "Snowman"], "r": ["Rueda y crece", "Primero rocas, luego árboles y al final casas"], "p": ["Con un dedo basta", "Rueda solo. Desliza a izquierda y derecha para esquivar."], "f": "No te van a dejar en paz", "w": "Viste a tu muñeco", "tabs": ["Aspectos", "Lugares"], "ways": ["Anterior", "Siguiente"], "foes": [["Yeti", "¿Ves el círculo rojo? ¡Apártate! Ahí va a caer."], ["Niño", "Te lanza una bola de nieve y se ríe por lo bajo."], ["Mamut", "Embiste por delante y por detrás. Cae al décimo golpe."], ["Cazador", "Te apunta con el tirachinas. Si falla mucho, se pone rojo."], ["Cuervo", "Te arranca la bufanda del cuello."], ["Conejo", "Huye con la zanahoria cohete. Atrápalo y será tuya."], ["Rival", "Te lanza rodando una bola llena de piedras y ramas."], ["Sol", "Si te da mucho rato, te derrites. Busca una sombra."]], "maps": ["Bosque nevado", "Aldea de montaña", "Cueva de hielo", "Estación de esquí", "Parque de atracciones", "País de los dulces", "Ciudad nevada", "Colina de primavera", "Pueblo termal", "Mercado de invierno"], "privacy": "Privacidad", "support": "Ayuda y contacto", "lang": "Idioma"}, "fr": {"name": "Rolly Snowman", "who": "Le défi de %@", "dare": "Tu peux faire mieux ?", "go": "Relever le défi", "get": "Télécharger dans l’App Store", "soon": "Bientôt sur iPhone et iPad", "none": "Tu as le jeu mais rien ne s’ouvre ? Ouvre cette page dans Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grossis en roulant", "Les rochers, puis les arbres, puis les maisons"], "p": ["Un doigt suffit", "Il roule tout seul. Glisse à gauche et à droite pour esquiver."], "f": "Ils ne te lâcheront pas", "w": "Habille ton bonhomme", "tabs": ["Tenues", "Lieux"], "ways": ["Précédent", "Suivant"], "foes": [["Yéti", "Tu vois le cercle rouge ? Écarte-toi ! C’est là qu’il atterrit."], ["Gamin", "Il lance une boule de neige, puis il ricane."], ["Mammouth", "Il charge par-devant, puis par-derrière. Au dixième choc, il s’écroule."], ["Chasseur", "Il te vise au lance-pierre. À force de rater, il devient tout rouge."], ["Corbeau", "Il t’arrache l’écharpe du cou."], ["Lapin", "Il file avec la carotte fusée. Rattrape-le et elle est à toi."], ["Rival", "Il fait rouler vers toi une boule pleine de cailloux et de branches."], ["Soleil", "Trop de soleil et tu fonds. Vite, à l’ombre !"]], "maps": ["Forêt enneigée", "Village de montagne", "Grotte de glace", "Station de ski", "Fête foraine", "Pays des bonbons", "Ville enneigée", "Colline du printemps", "Village thermal", "Marché d’hiver"], "privacy": "Confidentialité", "support": "Aide et contact", "lang": "Langue"}, "de": {"name": "Rolly Snowman", "who": "Herausforderung von %@", "dare": "Schaffst du mehr?", "go": "Herausforderung annehmen", "get": "Im App Store laden", "soon": "Bald für iPhone und iPad", "none": "Du hast das Spiel, aber nichts öffnet sich? Öffne diese Seite in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Roll dich groß", "Erst Felsen, dann Bäume, dann ganze Häuser"], "p": ["Ein Finger genügt", "Er rollt von allein. Wisch nach links und rechts, um auszuweichen."], "f": "Sie lassen dich nicht in Ruhe", "w": "Zieh deinen Schneemann an", "tabs": ["Looks", "Orte"], "ways": ["Zurück", "Weiter"], "foes": [["Yeti", "Roter Kreis? Weg da! Genau dort landet er."], ["Knirps", "Wirft einen Schneeball und kichert dann."], ["Mammut", "Stürmt von vorn und von hinten. Nach zehn Stößen fällt es um."], ["Jäger", "Zielt mit der Schleuder auf dich. Trifft er nie, läuft er rot an."], ["Krähe", "Reißt dir den Schal vom Hals."], ["Hase", "Haut mit der Raketenkarotte ab. Fang ihn, dann gehört sie dir."], ["Rivale", "Rollt dir eine Kugel voller Steine und Zweige entgegen."], ["Sonne", "Zu lange im Licht, und du schmilzt. Ab in den Schatten."]], "maps": ["Verschneiter Wald", "Bergdorf", "Eishöhle", "Skigebiet", "Freizeitpark", "Süßigkeitenland", "Verschneite Stadt", "Frühlingshügel", "Thermalbad-Dorf", "Wintermarkt"], "privacy": "Datenschutz", "support": "Hilfe und Kontakt", "lang": "Sprache"}}, SELF = {"en": "English", "ko": "한국어", "ja": "日本語", "zh-Hant": "繁體中文", "es": "Español", "fr": "Français", "de": "Deutsch"};
+const ALL = {"en": {"name": "Rolly Snowman", "sub": "Dodge them all. Keep rolling!", "send": ["Send to a friend", "Link copied"], "who": "%@’s challenge", "dare": "Can you beat it?", "go": "Take the challenge", "get": "Get it on the App Store", "soon": "Coming soon to iPhone and iPad", "none": "Have the game but nothing opens? Open this page in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grow as you roll", "First rocks. Then trees. Then whole houses."], "p": ["One finger is all it takes", "He rolls all by himself. Just slide left and right to dodge."], "f": "They won’t leave you alone", "w": "Dress your snowman", "tabs": ["Looks", "Places"], "ways": ["Back", "Next"], "foes": [["Yeti", "See the red ring? Move! That’s where it lands."], ["Kid", "Throws a snowball, then giggles about it."], ["Mammoth", "Charges flat out. Three crashes and it keels over."], ["Hunter", "Aims his slingshot at you. Miss after miss turns him red."], ["Crow", "Snatches the scarf right off your neck."], ["Hare", "Runs off with the rocket carrot. Catch him and it’s yours."], ["Rival", "Rolls a ball full of stones and twigs your way."], ["Sun", "Stay in its light too long and you melt. Find some shade."]], "maps": ["Snowy Woods", "Mountain Village", "Ice Cave", "Ski Resort", "Funfair", "Candy Town", "Snowy City", "Spring Hill", "Hot Spring Town", "Winter Market"], "privacy": "Privacy", "support": "Help and contact", "lang": "Language"}, "ko": {"name": "데굴데굴 눈사람", "sub": "방해꾼들을 피해서 어디까지 굴러갈까?", "send": ["친구에게 보내기", "주소를 복사했어요"], "who": "%@의 도전장", "dare": "이길 수 있을까요?", "go": "도전 받기", "get": "앱스토어에서 받기", "soon": "곧 아이폰과 아이패드에서 만나요", "none": "게임이 있는데 안 열리면, 이 페이지를 Safari에서 열어 주세요.", "logo": ["데굴데굴", "눈사람"], "r": ["눈을 모으면 커져요", "바위, 나무, 나중엔 집까지 부숴요"], "p": ["손가락 하나면 돼요", "저절로 데굴데굴 굴러가요. 좌우로 밀어서 피하기만 하면 돼요."], "f": "방해꾼들이 가만두질 않아요", "w": "내 맘대로 꾸며요", "tabs": ["스킨", "맵"], "ways": ["이전", "다음"], "foes": [["설인", "빨간 원이 보이면 얼른 피해요. 그 자리로 덮쳐요."], ["꼬마", "눈덩이를 던져 놓고 킥킥 웃어요."], ["맘모스", "앞뒤 안 보고 돌진해요. 세 번 부딪히면 쓰러져요."], ["사냥꾼", "새총으로 노려요. 자꾸 빗나가면 얼굴이 빨개져요."], ["까마귀", "두르고 있던 목도리를 홱 낚아채요."], ["토끼", "로켓 당근을 훔쳐 달아나요. 따라잡으면 내 거예요."], ["라이벌", "돌이랑 나뭇가지가 박힌 눈덩이를 굴려 보내요."], ["해님", "햇볕을 오래 쬐면 녹아요. 그늘로 쏙 숨어요."]], "maps": ["눈 덮인 숲", "산골 마을", "얼음 동굴", "스키장", "놀이공원", "과자 나라", "눈 오는 도시", "봄이 오는 언덕", "온천 마을", "겨울 야시장"], "privacy": "개인정보 처리방침", "support": "도움말과 문의", "lang": "언어"}, "ja": {"name": "ころりん雪だるま", "sub": "じゃまものをよけて、どこまで転がれる？", "send": ["友だちに送る", "リンクをコピーしました"], "who": "%@さんからの挑戦状", "dare": "勝てるかな？", "go": "挑戦を受ける", "get": "App Storeで入手", "soon": "もうすぐiPhoneとiPadに登場", "none": "ゲームがあるのに開かないときは、このページをSafariで開いてください。", "logo": ["ころりん", "雪だるま"], "r": ["雪を集めて大きく", "岩、木、そして最後は家までこわせます"], "p": ["指1本でOK", "雪だるまは勝手に転がります。左右にすべらせてよけるだけ。"], "f": "じゃまものが次々やってくる", "w": "雪だるまを着せ替えよう", "tabs": ["スキン", "マップ"], "ways": ["前へ", "次へ"], "foes": [["イエティ", "赤い円が見えたらすぐよけて。そこに飛びかかってきます。"], ["ちびっこ", "雪玉を投げて、くすくす笑います。"], ["マンモス", "わき目もふらず突進。3回ぶつかると、たおれます。"], ["ハンター", "パチンコでねらってきます。はずれ続けると顔がまっ赤に。"], ["カラス", "首のマフラーをさっとうばいます。"], ["ウサギ", "ロケットにんじんを持って逃走。追いつけば自分のもの。"], ["ライバル", "石と枝がささった雪玉を転がしてきます。"], ["おひさま", "長く日に当たると、とけてしまいます。日かげへ。"]], "maps": ["雪の森", "山の村", "氷のどうくつ", "スキー場", "遊園地", "おかしの国", "雪の街", "春の丘", "温泉の町", "冬の夜市"], "privacy": "プライバシーポリシー", "support": "ヘルプとお問い合わせ", "lang": "言語"}, "zh-Hant": {"name": "滾滾雪人", "sub": "閃開搗蛋鬼，你能滾多遠？", "send": ["傳給朋友", "已複製連結"], "who": "%@ 的挑戰書", "dare": "你贏得了嗎？", "go": "接受挑戰", "get": "在 App Store 下載", "soon": "即將登上 iPhone 與 iPad", "none": "裝了遊戲卻打不開？請用 Safari 開啟這個頁面。", "logo": ["滾滾", "雪人"], "r": ["越滾越大", "先撞岩石，再撞樹，最後連房子也撞碎"], "p": ["一根手指就能玩", "雪人會自己滾。你只要左右滑動閃開就好。"], "f": "搗蛋鬼不會放過你", "w": "打扮你的雪人", "tabs": ["造型", "地圖"], "ways": ["上一個", "下一個"], "foes": [["雪怪", "看到紅圈就快閃，牠會往那裡撲過來。"], ["小鬼", "丟完雪球，還在旁邊偷笑。"], ["長毛象", "不看路就往前衝。撞滿三次就會倒下。"], ["獵人", "用彈弓瞄準你。一直打不中，臉就氣紅了。"], ["烏鴉", "一把搶走你脖子上的圍巾。"], ["兔子", "偷了火箭紅蘿蔔就跑。追上牠就是你的。"], ["對手", "朝你滾來插滿石頭和樹枝的雪球。"], ["太陽", "曬太久就會融化，快躲進陰影裡。"]], "maps": ["白雪森林", "山中小村", "冰洞", "滑雪場", "遊樂園", "糖果王國", "飄雪城市", "春來山坡", "溫泉小鎮", "冬季夜市"], "privacy": "隱私權政策", "support": "說明與聯絡", "lang": "語言"}, "es": {"name": "Rolly Snowman", "sub": "Esquívalos a todos y rueda", "send": ["Enviar a un amigo", "Enlace copiado"], "who": "Reto de %@", "dare": "¿Puedes superarlo?", "go": "Aceptar el reto", "get": "Consíguelo en el App Store", "soon": "Muy pronto en iPhone y iPad", "none": "¿Tienes el juego y no se abre? Abre esta página en Safari.", "logo": ["Rolly", "Snowman"], "r": ["Rueda y crece", "Primero rocas, luego árboles y al final casas"], "p": ["Con un dedo basta", "Rueda solo. Desliza a izquierda y derecha para esquivar."], "f": "No te van a dejar en paz", "w": "Viste a tu muñeco", "tabs": ["Aspectos", "Lugares"], "ways": ["Anterior", "Siguiente"], "foes": [["Yeti", "¿Ves el círculo rojo? ¡Apártate! Ahí va a caer."], ["Niño", "Te lanza una bola de nieve y se ríe por lo bajo."], ["Mamut", "Embiste sin mirar. Al tercer golpe se cae."], ["Cazador", "Te apunta con el tirachinas. Si falla mucho, se pone rojo."], ["Cuervo", "Te arranca la bufanda del cuello."], ["Conejo", "Huye con la zanahoria cohete. Atrápalo y será tuya."], ["Rival", "Te lanza rodando una bola llena de piedras y ramas."], ["Sol", "Si te da mucho rato, te derrites. Busca una sombra."]], "maps": ["Bosque nevado", "Aldea de montaña", "Cueva de hielo", "Estación de esquí", "Parque de atracciones", "País de los dulces", "Ciudad nevada", "Colina de primavera", "Pueblo termal", "Mercado de invierno"], "privacy": "Privacidad", "support": "Ayuda y contacto", "lang": "Idioma"}, "fr": {"name": "Rolly Snowman", "sub": "Esquive-les tous et roule !", "send": ["Envoyer à un ami", "Lien copié"], "who": "Le défi de %@", "dare": "Tu peux faire mieux ?", "go": "Relever le défi", "get": "Télécharger dans l’App Store", "soon": "Bientôt sur iPhone et iPad", "none": "Tu as le jeu mais rien ne s’ouvre ? Ouvre cette page dans Safari.", "logo": ["Rolly", "Snowman"], "r": ["Grossis en roulant", "Les rochers, puis les arbres, puis les maisons"], "p": ["Un doigt suffit", "Il roule tout seul. Glisse à gauche et à droite pour esquiver."], "f": "Ils ne te lâcheront pas", "w": "Habille ton bonhomme", "tabs": ["Tenues", "Lieux"], "ways": ["Précédent", "Suivant"], "foes": [["Yéti", "Tu vois le cercle rouge ? Écarte-toi ! C’est là qu’il atterrit."], ["Gamin", "Il lance une boule de neige, puis il ricane."], ["Mammouth", "Il fonce tête baissée. Au troisième choc, il s’écroule."], ["Chasseur", "Il te vise au lance-pierre. À force de rater, il devient tout rouge."], ["Corbeau", "Il t’arrache l’écharpe du cou."], ["Lapin", "Il file avec la carotte fusée. Rattrape-le et elle est à toi."], ["Rival", "Il fait rouler vers toi une boule pleine de cailloux et de branches."], ["Soleil", "Trop de soleil et tu fonds. Vite, à l’ombre !"]], "maps": ["Forêt enneigée", "Village de montagne", "Grotte de glace", "Station de ski", "Fête foraine", "Pays des bonbons", "Ville enneigée", "Colline du printemps", "Village thermal", "Marché d’hiver"], "privacy": "Confidentialité", "support": "Aide et contact", "lang": "Langue"}, "de": {"name": "Rolly Snowman", "sub": "Weich allen aus und roll los!", "send": ["An Freunde senden", "Link kopiert"], "who": "Herausforderung von %@", "dare": "Schaffst du mehr?", "go": "Herausforderung annehmen", "get": "Im App Store laden", "soon": "Bald für iPhone und iPad", "none": "Du hast das Spiel, aber nichts öffnet sich? Öffne diese Seite in Safari.", "logo": ["Rolly", "Snowman"], "r": ["Roll dich groß", "Erst Felsen, dann Bäume, dann ganze Häuser"], "p": ["Ein Finger genügt", "Er rollt von allein. Zum Ausweichen wischst du nach links und rechts."], "f": "Sie lassen dich nicht in Ruhe", "w": "Zieh deinen Schneemann an", "tabs": ["Looks", "Orte"], "ways": ["Zurück", "Weiter"], "foes": [["Yeti", "Roter Kreis? Weg da! Genau dort landet er."], ["Knirps", "Wirft einen Schneeball und kichert dann."], ["Mammut", "Stürmt blindlings los. Nach drei Stößen fällt es um."], ["Jäger", "Zielt mit der Schleuder auf dich. Trifft er nie, läuft er rot an."], ["Krähe", "Reißt dir den Schal vom Hals."], ["Hase", "Haut mit der Raketenkarotte ab. Fang ihn, dann gehört sie dir."], ["Rivale", "Rollt dir eine Kugel voller Steine und Zweige entgegen."], ["Sonne", "Zu lange im Licht, und du schmilzt. Ab in den Schatten."]], "maps": ["Verschneiter Wald", "Bergdorf", "Eishöhle", "Skigebiet", "Freizeitpark", "Süßigkeitenland", "Verschneite Stadt", "Frühlingshügel", "Thermalbad-Dorf", "Wintermarkt"], "privacy": "Datenschutz", "support": "Hilfe und Kontakt", "lang": "Sprache"}}, SELF = {"en": "English", "ko": "한국어", "ja": "日本語", "zh-Hant": "繁體中文", "es": "Español", "fr": "Français", "de": "Deutsch"};
 const $ = i => document.getElementById(i), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const make = (t, o = {}, ...kids) => { const e = Object.assign(document.createElement(t), o); e.append(...kids); return e; };
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -243,22 +272,23 @@ function read() {
   } catch { return null; }
 }
 /* Each sentence stays whole and starts a line of its own when it no longer fits. */
-const tell = (e, t) => e.replaceChildren(...t.split(/(?<=[.?!。？！])\s*(?=\S)/).flatMap((s, i) => i ? [/^(ja|zh)/.test(lang) ? "" : " ", make("span", {textContent: s})] : [make("span", {textContent: s})]));
+const tell = (e, t, at = /(?<=[.?!。？！])\s*(?=\S)/) => e.replaceChildren(...t.split(at).flatMap((s, i) => i ? [/^(ja|zh)/.test(lang) ? "" : " ", make("span", {textContent: s})] : [make("span", {textContent: s})]));
+const parts = /(?<=[.,?!。、，？！])\s*(?=\S)/;      // a short line breaks where one would take a breath
 const who = n => T.who.split("%@").join(n);
 
 /* The name as on the first screen of the game: plain, white, the phone's own heaviest face. One line on a wide page and two on a phone, as large as there is room. */
 const flat = matchMedia("(min-aspect-ratio:19/20)"), low = matchMedia("(min-aspect-ratio:61/32)"), mid = matchMedia("(min-aspect-ratio:3/5)");
 function logo() {
-  const box = $("logo"), one = flat.matches, lines = (one ? [T.logo.join(" ")] : T.logo).map(t => { const e = make("span", {className: "l", textContent: t}); e.setAttribute("aria-hidden", "true"); return e; });
+  const box = $("logo"), one = flat.matches, lines = (one ? [T.logo.join(/^(zh|ja)/.test(lang) ? "" : " ")] : T.logo).map(t => { const e = make("span", {className: "l", textContent: t}); e.setAttribute("aria-hidden", "true"); return e; });
   box.setAttribute("aria-label", T.name); box.replaceChildren(...lines); large();
 }
 function large() {
-  brag(); const box = $("logo"), lines = [...box.children]; if (box.hidden || !lines.length) return; box.style.fontSize = "100px"; const wide = Math.max(...lines.map(e => e.offsetWidth)) || 400, one = lines.length < 2;
-  box.style.fontSize = Math.min(innerWidth * (one ? .5 : mid.matches ? .56 : .74) / wide * 100, $("hero").offsetHeight * (one ? innerHeight < 520 ? .112 : .16 : .1), one ? 160 : 150) + "px";
+  brag(); const box = $("logo"), lines = [...box.children]; if ($("title").hidden || !lines.length) return; box.style.fontSize = "100px"; const wide = Math.max(...lines.map(e => e.offsetWidth)) || 400, one = lines.length < 2;
+  box.style.fontSize = Math.min(innerWidth * (one ? .5 : mid.matches ? .56 : .74) / wide * 100, $("hero").offsetHeight * (one ? innerHeight < 520 ? .112 : .16 : .092), one ? 160 : 150) + "px";
 }
 /* A long way has to fit too. */
 function brag() { const b = $("big"); if ($("dare").hidden) return; b.style.fontSize = ""; const r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect().width, room = $("dare").clientWidth - parseFloat(getComputedStyle($("dare")).paddingLeft) * 2; if (w > room) b.style.fontSize = parseFloat(getComputedStyle(b).fontSize) * room / w + "px"; }
-flat.addEventListener("change", logo); addEventListener("resize", large);
+flat.addEventListener("change", logo); addEventListener("resize", large); if (window.ResizeObserver) new ResizeObserver(large).observe($("hero"));      // Safari opens a page in a lower window and then stretches it without a word
 
 /* A film that goes round for ever. Each one carries a little of its next round at the end, so a second player can take over in step
    while the first still moves: a single one would stand still for a moment every time it began again. It only plays while it can be seen. */
@@ -299,120 +329,311 @@ function watch(box, r, part = .1, from = box) {
 let front = null;
 function cover() {
   const kind = low.matches ? "low" : flat.matches ? "wide" : mid.matches ? "mid" : "tall"; if (calm || read() || front && front.kind === kind) return;
-  if (front) front.drop(); front = reel($("cover"), `cover-28235dbc/${kind}.mp4`); front.kind = kind; front.here = front.bring(); front.see(scrollY < innerHeight);
+  if (front) front.drop(); front = reel($("cover"), `cover-d0d91005/${kind}.mp4`); front.kind = kind; front.here = front.bring(); front.see(scrollY < innerHeight);
 }
 for (const m of [low, flat, mid]) m.addEventListener("change", cover);
 
-/* The finger rolls him. The pictures come in from the network coarse to fine, and only the ones around the present one are kept unpacked. */
-const roll = (() => {
-  const box = $("roll"), stage = $("stage"), film = $("film"), pen = film.getContext("2d"), gauge = $("gauge"), full = gauge.firstElementChild, marks = [...gauge.querySelectorAll("img")];
-  let share = 0, broad = innerWidth, set = null, files = [], open = new Map(), cur = 0, drawn = -1, busy = false, last = 0, asked = false, spin = 0;
-  const kinds = {tall: {dir: i => `rollt-3d8ec15e/${i}.webp`, n: 126, w: 720, h: 1445, at: [13, 35, 58]}, mid: {dir: i => `rollm-f939cedf/${i}.webp`, n: 126, w: 1040, h: 1387, at: [13, 35, 58]}, wide: {dir: i => `rollw-1efb45b6/${i}.webp`, n: 126, w: 1440, h: 977, at: [15, 37, 60]}};
-  const name = i => String(i).padStart(3, "0");
-  function choose() {
-    const s = flat.matches ? kinds.wide : mid.matches ? kinds.mid : kinds.tall; if (s === set) return; set = s; spin++; files = []; for (const b of open.values()) b.close?.(); open = new Map(); drawn = -1; film.width = s.w; film.height = s.h;
-    $("still").src = s.dir(name(calm ? s.at[2] - 3 : 0)); if (asked) bring();
-  }
-  async function bring() {
-    asked = true; if (calm) return; const my = spin, s = set, order = [], had = new Set(); for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < s.n; i += step) if (!had.has(i)) { had.add(i); order.push(i); }
-    const one = async () => { while (order.length && my === spin) { const i = order.shift(); try { const r = await fetch(s.dir(name(i))); if (r.ok && my === spin) { files[i] = await r.blob(); wake(); } } catch {} } };
-    await Promise.all([one(), one(), one(), one()]);
-  }
-  const REACH = 9; let working = 0;
-  function unpack(mid, way) {
-    for (const [i, b] of open) if (Math.abs(i - mid) > REACH + 3 && b.close) { b.close(); open.delete(i); }
-    for (let d = 0; d <= REACH && working < 3; d++) for (const i of d ? [mid + d * way, mid - d * way] : [mid]) if (working < 3 && files[i] && !open.has(i)) {
-      const my = spin; open.set(i, {}); working++;
-      createImageBitmap(files[i]).then(b => { working--; if (my === spin) { open.set(i, b); wake(); } else b.close(); }, () => { working--; if (my === spin) open.delete(i); });
+/* A film taken apart into its pictures: any of them can be had at once, forwards and backwards, without a player in between.
+   Few phones are too old for that. */
+const TAKES = typeof VideoDecoder === "function" && typeof EncodedVideoChunk === "function";
+/* What lies where in the file: how to read it, and for every picture its place, its length and whether it stands alone. */
+function unwrap(buf, got) {
+  const v = new DataView(buf, 0, got), name = o => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+  const box = (want, from, to) => { for (let o = from; o + 8 <= to;) { const n = v.getUint32(o); if (n < 8) return null; if (name(o + 4) === want) return o + n <= to ? [o + 8, o + n] : null; o += n; } return null; };
+  let at = [0, got]; for (const n of ["moov", "trak", "mdia", "minf", "stbl"]) { at = box(n, ...at); if (!at) return null; }
+  const [s] = box("stsd", ...at), [z] = box("stsz", ...at), [c] = box("stco", ...at), keys = box("stss", ...at), one = s + 8, [d, e] = box("avcC", one + 86, one + v.getUint32(one)), n = v.getUint32(z + 8), hex = o => v.getUint8(o).toString(16).padStart(2, "0");
+  const place = new Uint32Array(n + 1), key = new Uint32Array(n); place[0] = v.getUint32(c + 8); for (let i = 0; i < n; i++) place[i + 1] = place[i] + v.getUint32(z + 12 + i * 4);
+  if (keys) for (let i = 0; i < v.getUint32(keys[0] + 4); i++) key[v.getUint32(keys[0] + 8 + i * 4) - 1] = 1; else key.fill(1);
+  for (let i = 0, k = 0; i < n; i++) { if (key[i]) k = i; key[i] = k; }      // from which picture on one has to read to get there
+  return {n, place, key, w: v.getUint16(one + 32), h: v.getUint16(one + 34), how: {codec: `avc1.${hex(d + 1)}${hex(d + 2)}${hex(d + 3)}`, description: buf.slice(d, e), optimizeForLatency: true, colorSpace: {primaries: "bt709", transfer: "iec61966-2-1", matrix: "bt709", fullRange: false}}};
+}
+/* news: something more of it has come in, or been unpacked. */
+function takes(url, news) {
+  const me = {film: null, last: -1, failed: false}, open = new Map(), due = new Set(); let buf = null, got = 0, dec = null, fed = -9, low = 0, high = 0, gone = false, slips = 0, asked = null;
+  const count = () => { if (!me.film) me.film = unwrap(buf, got); if (me.film) while (me.last + 1 < me.film.n && me.film.place[me.last + 2] <= got) me.last++; };
+  /* Fetched once, and piece by piece. If the line breaks or goes silent, it goes on from where it stopped. */
+  async function more() {
+    const r = await fetch(url, got ? {headers: {Range: `bytes=${got}-`}, cache: "no-store"} : {}); if (!r.ok) throw 0; let at = r.status === 206 ? got : 0, next = 0; const all = at + (+r.headers.get("content-length") || 0);
+    const put = v => { if (!buf || at + v.length > buf.byteLength) { const b = new ArrayBuffer(Math.max(all, at + v.length, buf ? buf.byteLength * 2 : 0)); if (buf) new Uint8Array(b).set(new Uint8Array(buf, 0, got)); buf = b; } new Uint8Array(buf, at, v.length).set(v); at += v.length; got = Math.max(got, at); };
+    if (!r.body) put(new Uint8Array(await r.arrayBuffer()));
+    else for (const from = r.body.getReader(); !gone;) {
+      let quiet; const {done, value} = await Promise.race([from.read(), new Promise((_, no) => { quiet = setTimeout(() => { from.cancel().catch(() => {}); no(0); }, 6000); })]).finally(() => clearTimeout(quiet)); if (done || gone) break;
+      put(value); if (performance.now() > next) { next = performance.now() + 60; count(); news(); }
     }
-    if (![...open.values()].some(b => b.close)) for (let d = REACH + 1; d < set.n && working < 1; d++) for (const i of [mid - d, mid + d]) if (working < 1 && files[i] && !open.has(i)) { const my = spin; open.set(i, {}); working++; createImageBitmap(files[i]).then(b => { working--; if (my === spin) { open.set(i, b); wake(); } else b.close(); }, () => { working--; }); }
+    if (!gone) { count(); news(); }
   }
-  function draw(want) {
-    let best = -1; for (const [i, b] of open) if (b.close && (best < 0 || Math.abs(i - want) < Math.abs(best - want))) best = i;
-    if (best >= 0 && best !== drawn) { pen.drawImage(open.get(best), 0, 0, set.w, set.h); drawn = best; }
-    return best === want;
+  me.load = () => asked ||= (async () => {
+    for (let k = 0; k < 6 && !gone; k++) { if (k) await new Promise(r => setTimeout(r, 250 * 2 ** (k - 1))); try { await more(); } catch {} if (me.film && me.last === me.film.n - 1) return me; }
+    me.cut = true; if (me.last < 0) { asked = null; me.failed = true; } news(); return me;      // cut: the rest of it will not come
+  })();
+  function begin() {
+    dec = new VideoDecoder({output(f) { const i = Math.round(f.timestamp / 1000), late = i < low || i > high; due.delete(i);
+      /* One that comes too late is still better than none: were they all thrown away, he would stand still as long as the finger is faster. */
+      if (gone || late && [...open.keys()].some(k => k >= low && k <= high)) f.close(); else { for (const [k, o] of open) if (late || k === i) { o.close(); open.delete(k); } open.set(i, f); } news(); }, error() { dec = null; fed = -9; due.clear(); if (++slips > 4) me.failed = true; news(); }});
+    dec.configure(me.film.how); fed = -9;
+  }
+  /* Unpack from this picture to that one, the first being the one that is wanted most. */
+  me.want = (first, end) => {
+    if (gone || me.failed || me.last < 0) return; const way = end >= first ? 1 : -1; first = Math.min(first, me.last); end = clamp(end, 0, me.last); low = Math.min(first, end) - 2; high = Math.max(first, end) + 2;
+    for (const [i, f] of open) if ((i < low || i > high) && open.size > 1) { f.close(); open.delete(i); }
+    try {
+      if (!dec) begin();
+      for (let i = first; (end - i) * way >= 0 && due.size < 10; i += way) {
+        if (open.has(i) || due.has(i)) continue; const k = me.film.key[i], from = fed < i && fed + 1 >= k ? fed + 1 : k;
+        for (let j = from; j <= i; j++) { const a = me.film.place[j]; dec.decode(new EncodedVideoChunk({type: me.film.key[j] === j ? "key" : "delta", timestamp: j * 1000, duration: 1000, data: new Uint8Array(buf, a, me.film.place[j + 1] - a)})); due.add(j); } fed = i;
+      }
+    } catch { dec = null; fed = -9; due.clear(); if (++slips > 4) me.failed = true; }
+  };
+  /* Too fast for every single one: only those that stand alone, where he is and where he will be in a moment. */
+  me.skim = (x, pace) => {
+    if (gone || me.failed || me.last < 0) return; const all = [0, 1.5, 3, 4.5].map(k => me.film.key[clamp(Math.round(x + pace * k), 0, me.last)]); low = Math.min(...all) - 1; high = Math.max(...all) + 1;
+    for (const [i, f] of open) if ((i < low || i > high) && open.size > 1) { f.close(); open.delete(i); }
+    try { if (!dec) begin(); for (const i of all) if (!open.has(i) && !due.has(i) && due.size < 6) { const a = me.film.place[i]; dec.decode(new EncodedVideoChunk({type: "key", timestamp: i * 1000, duration: 1000, data: new Uint8Array(buf, a, me.film.place[i + 1] - a)})); due.add(i); fed = i; } }
+    catch { dec = null; fed = -9; due.clear(); if (++slips > 4) me.failed = true; }
+  };
+  me.get = i => open.get(i);
+  me.near = x => { let best = -1; for (const i of open.keys()) if (best < 0 || Math.abs(i - x) < Math.abs(best - x)) best = i; return best; };
+  me.waits = () => due.size > 0;
+  me.rest = () => { for (const f of open.values()) f.close(); open.clear(); due.clear(); if (dec && dec.state !== "closed") dec.close(); dec = null; fed = -9; };
+  me.drop = () => { gone = true; me.rest(); buf = null; };
+  return me;
+}
+
+/* The finger rolls him. Whatever the finger does, he keeps the weight of a ball: he picks up speed and rolls out. */
+const roll = (() => {
+  const box = $("roll"), stage = $("stage"), film = $("film"), pen = film.getContext("2d", {alpha: false}), gauge = $("gauge"), full = gauge.firstElementChild, marks = [...gauge.querySelectorAll("img")];
+  let share = 0, broad = innerWidth, set = null, strip = null, player = null, cur = 0, pace = 0, drawn = -1, hurry = 0, busy = false, last = 0, asked = false;
+  /* at: the pictures in which rock, tree and house burst; over: from when to when he rolls in front of the sky */
+  const kinds = {tall: {n: 766, at: [54, 208, 341], over: [676, 704]}, mid: {n: 773, at: [63, 216, 349], over: [696, 728]}, wide: {n: 758, at: [54, 206, 340], over: [672, 712]}}; for (const k in kinds) kinds[k].name = k;
+  function choose() {
+    const s = flat.matches ? kinds.wide : mid.matches ? kinds.mid : kinds.tall; if (s === set) return; set = s; strip?.drop(); strip = null; player?.remove(); player = null; drawn = -1; film.style.visibility = "hidden";
+    $("still").src = `roll-917fd8a9/${s.name}${calm ? "-big" : ""}.webp`; if (asked) bring();
+  }
+  function bring() { asked = true; if (calm || strip || player) return; if (!TAKES) return old(); strip = takes(`roll-917fd8a9/${set.name}.mp4`, wake); return strip.load(); }
+  /* An old phone looks the picture up in the film itself. */
+  async function old() {
+    const s = set, v = player = make("video", {muted: true, playsInline: true, preload: "auto", tabIndex: -1, className: "still"}); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.disablePictureInPicture = true;
+    try { v.src = URL.createObjectURL(new Blob([await (await fetch(`roll-917fd8a9/${s.name}.mp4`)).arrayBuffer()], {type: "video/mp4"})); } catch { v.src = `roll-917fd8a9/${s.name}.mp4`; } if (player !== v) return; film.before(v); v.addEventListener("seeked", wake); v.addEventListener("loadeddata", wake);
+  }
+  function draw(way) {
+    if (player) { const t = (cur + .5) / 60; if (player.readyState > 1 && !player.seeking && Math.abs(player.currentTime - t) > .004) player.currentTime = t; return true; }
+    if (!strip || !strip.film) return true; if (strip.failed) { strip.drop(); strip = null; old(); return true; }
+    const fast = Math.abs(pace) > 3.2 || hurry > 0 && Math.abs(pace) > .5, k = way > 0 ? Math.floor(cur) : Math.ceil(cur); if (fast) strip.skim(cur, pace); else strip.want(k, way > 0 ? k + 8 : k - 9);
+    const a = Math.floor(cur), part = cur - a, one = strip.get(a), two = part ? strip.get(a + 1) : null, now = one && two && !fast ? cur : one && part < .5 ? a : two ? a + 1 : strip.near(cur), off = Math.abs(now - cur);
+    if (now < 0) return false; hurry = off > 14 ? 12 : hurry - 1;      // far behind: for a moment only the pictures that stand alone
+    if (now !== drawn && (off < 1 || drawn < 0 || off < Math.abs(drawn - cur))) {
+      if (film.width !== strip.film.w) { film.width = strip.film.w; film.height = strip.film.h; }
+      const f = now === cur && part ? one : strip.get(now); pen.globalAlpha = 1; pen.drawImage(f, 0, 0, film.width, film.height); if (f === one && now === cur && part) { pen.globalAlpha = part; pen.drawImage(two, 0, 0, film.width, film.height); }
+      if (drawn < 0) film.style.visibility = ""; drawn = now;
+    }
+    return now === cur;
   }
   function step(t) {
-    const r = box.getBoundingClientRect(), h = stage.offsetHeight, dt = Math.min(.05, (t - last) / 1000 || .016); last = t; if (innerWidth === broad) share = r.top <= 0 && r.bottom >= h ? -r.top / Math.max(1, r.height - h) : 0;
-    if (r.top > innerHeight * 1.02 || r.bottom < 0) { busy = false; return; }
-    const come = clamp((innerHeight - r.top) / innerHeight), p = clamp(-r.top / Math.max(1, r.height - h)), goal = clamp((come * .05 + p * .95) / .70) * (set.n - 1);
-    cur += (goal - cur) * (1 - Math.exp(-dt * 13)); if (Math.abs(goal - cur) < .04) cur = goal;
-    const want = Math.round(cur); unpack(want, goal >= cur ? 1 : -1); const there = draw(want);
+    const r = box.getBoundingClientRect(), h = stage.offsetHeight, dt = clamp((t - last) / 1000, .001, .05); last = t; if (innerWidth === broad) share = r.top <= 0 && r.bottom >= h ? -r.top / Math.max(1, r.height - h) : 0;
+    if (r.top > innerHeight * 1.02 || r.bottom < 0) { busy = false; strip?.rest(); return; }
+    const come = clamp((innerHeight - r.top) / innerHeight), p = clamp(-r.top / Math.max(1, r.height - h)), end = strip ? Math.max(0, strip.last) : set.n - 1, goal = Math.min(end, Math.round(clamp((come * .025 + p * .975) / .70) * (set.n - 1)));
+    /* a spring without a swing: it starts where he is, as fast as he is */
+    const w = 15; pace *= 60; for (let i = 0; i < 4; i++) { pace += ((goal - cur) * w * w - pace * 2 * w) * dt / 4; cur += pace * dt / 4; } pace /= 60; if (Math.abs(goal - cur) < .02 && Math.abs(pace) < .02) { cur = goal; pace = 0; } cur = clamp(cur, 0, end);
+    const there = draw(goal >= cur ? 1 : -1);
     stage.style.setProperty("--round", clamp(r.top / 90) * 40 + "px");
-    const [a, b, c] = set.at, k = want < a ? want / a * .24 : want < b ? .24 + (want - a) / (b - a) * .34 : want < c ? .58 + (want - b) / (c - b) * .34 : .92 + clamp((want - c) / 8) * .08;
-    full.style.clipPath = `inset(0 ${(1 - Math.max(.035, k)) * 100}% 0 0 round 99px)`; marks.forEach((m, i) => m.classList.toggle("on", want >= set.at[i]));
-    const told = 1 - clamp((p - .55) / .06); $("told").style.opacity = told; stage.style.setProperty("--told", told); const veil = clamp((p - .67) / .052); $("white").style.opacity = veil;
-    if (cur !== goal || !there || working) requestAnimationFrame(step); else busy = false;
+    const [a, b, c] = set.at, k = cur < a ? cur / a * .24 : cur < b ? .24 + (cur - a) / (b - a) * .34 : cur < c ? .58 + (cur - b) / (c - b) * .34 : .92 + clamp((cur - c) / 48) * .08;
+    full.style.clipPath = `inset(0 ${(1 - Math.max(.035, k)) * 100}% 0 0 round 99px)`; marks.forEach((m, i) => m.classList.toggle("on", cur >= set.at[i]));
+    const told = 1 - clamp((p - .47) / .06); $("told").style.opacity = told; stage.style.setProperty("--told", told); const veil = clamp((p - .67) / .052); $("white").style.opacity = veil;
+    if (cur > set.over[0] - 20) bars(); if (cur !== goal || !there) requestAnimationFrame(step); else busy = false;
   }
   function wake() { if (!busy && !calm) { busy = true; last = performance.now(); requestAnimationFrame(step); } }
   if (calm) { full.style.clipPath = "none"; marks.forEach(m => m.classList.add("on")); }
+  /* The colour along the upper edge once he covers it: first the light on his snow, then his shade. */
+  function sky() {
+    const [a, b] = set.over; if (cur <= a || calm) return null; const k = Math.ceil(clamp((cur - a) / (b - a)) * 6) / 6, l = Math.round(clamp((cur - b) / (set.n - 1 - b)) * 6) / 6, to = (x, y, k) => x.map((v, i) => v + (y[i] - v) * k);
+    return l ? to([244, 226, 240], [176, 168, 204], l) : to([246, 133, 106], [244, 226, 240], k);
+  }
   choose(); addEventListener("scroll", wake, {passive: true}); addEventListener("resize", () => {
     choose(); if (innerWidth !== broad) { broad = innerWidth; if (share > 0 && share < 1 && !calm) scrollTo({top: scrollY + box.getBoundingClientRect().top + share * (box.offsetHeight - stage.offsetHeight), behavior: "instant"}); }      // turned round, he is still where he was
     wake();
   });
-  return {bring, wake};
+  return {bring, wake, sky};
 })();
 
 /* Everybody who is after him. */
-const FOES = ["yeti", "kid", "mammoth", "hunter", "crow", "hare", "rival", "sunny"], cards = $("cards");
+const FOES = ["yeti", "kid", "mammoth", "hunter", "crow", "hare", "rival", "sunny"], cards = $("cards"), shows = [];
 for (const n of FOES) {
-  const film = make("div", {className: "film"}, make("img", {src: `foe-44ac53f5/${n}.webp`, alt: "", width: 720, height: 960, loading: "lazy"})); film.setAttribute("aria-hidden", "true");
-  cards.append(make("li", {}, film, make("h3"), make("p"))); watch(film, reel(film, `foe-44ac53f5/${n}.mp4`), .35, cards);
+  const film = make("div", {className: "film"}, make("img", {src: `foe-ef2ac587/${n}.webp`, alt: "", width: 720, height: 960, loading: "lazy"})); film.setAttribute("aria-hidden", "true");
+  cards.append(make("li", {}, film, make("h3"), make("p"))); const r = reel(film, `foe-ef2ac587/${n}.mp4`), i = shows.push(r) - 1; let met = false, soon = 0; if (calm) continue;
+  new IntersectionObserver(s => { const k = s.at(-1).intersectionRatio, on = k >= .35; if (k > 0) for (const x of shows.slice(i, i + 2)) x.bring();      // the film of the next one is fetched along with it
+    clearTimeout(soon); if (on && !met && innerWidth >= 760) soon = setTimeout(() => { met = true; r.see(true); }, i % 4 * 290); else r.see(on); }, {threshold: [0, .01, .35]}).observe(film);      // several side by side: one after the other, or they would all blink as one
 }
+if (!calm) new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); for (const x of shows.slice(0, 2)) x.bring(); } }, {rootMargin: "100% 0px"}).observe(cards);
 const wide = () => { const [a, b] = cards.children; return b.offsetLeft - a.offsetLeft; };
 const ends = () => { $("back").setAttribute("aria-disabled", cards.scrollLeft < 8); $("next").setAttribute("aria-disabled", cards.scrollLeft > cards.scrollWidth - cards.clientWidth - 8); };
 const page = d => cards.scrollBy({left: d * wide() * Math.max(1, Math.floor(cards.clientWidth / wide()) - 1), behavior: calm ? "auto" : "smooth"});
 $("back").onclick = () => page(-1); $("next").onclick = () => page(1); cards.addEventListener("scroll", ends, {passive: true}); addEventListener("resize", ends); ends();
 
 /* The real thing. */
-for (const n of ["pad", "phone"]) { const box = document.querySelector(`.${n} .film`); watch(box, reel(box, `play-d9fe5d0c/${n}.mp4`, 0), .3); }
+for (const n of ["pad", "phone"]) { const box = document.querySelector(`.${n} .film`); watch(box, reel(box, `play-392c7382/${n}.mp4`, 0), .3); }
 
 /* The wardrobe: a place, the light it stands in, and what he wears. */
-const LIGHT = [1, 2, 3, 1, 3, 0, 3, 1, 0, 3], INK = new Set([1, 5]), SKY = ["#7bc1ee", "#fca894", "#263d7f", "#7bc1ee", "#5c4d99", "#fcc2d6", "#161940", "#86cdf4", "#45407d", "#161d4a"],
+const LIGHT = [1, 2, 3, 1, 3, 0, 3, 1, 0, 3], INK = new Set([0, 1, 3, 5, 7]), SKY = ["#7bc1ee", "#fca894", "#263d7f", "#7bc1ee", "#5c4d99", "#fcc2d6", "#161940", "#86cdf4", "#45407d", "#161d4a"],
   GROUND = ["#d5ecff", "#e4d9ef", "#b9c3f7", "#d5ecff", "#d6c9f7", "#ede1ff", "#8ca1fe", "#e2f7f9", "#c5bcf0", "#b2b8e9"];
-const body = $("body"), world = $("world"); let skin = 1, place = 0, opened = false;
-const plate = z => `world-9e679eeb/${mid.matches ? "w" : "t"}${z}.webp`, him = (k, z) => `him-87bbb158/${LIGHT[z]}-${k}.webp`;
+const body = $("body"), world = $("world"); let skin = 4, place = 5, opened = false;      // what was chosen; `on` is what can be seen
+const on = {skin: 1, place: 0};
+const plate = z => `world-60ae3cfa/${mid.matches ? "w" : "t"}${z}.webp`, him = (k, z) => `him-87bbb158/${LIGHT[z]}-${k}.webp`;
 const ready = async src => { const m = make("img", {src, alt: ""}); try { await m.decode(); } catch {} return m; };
 let turnW = 0, turnH = 0;
+const air = (z, s) => { $("dress").style.setProperty("--fade", s + "s"); $("dress").style.setProperty("--air", SKY[z]); $("dress").style.setProperty("--ground", GROUND[z]); };      // the glow behind the heading goes with the sky
+/* Without films (an old phone, or somebody who wants no movement) one picture fades into the next. */
 async function setPlace(z) {
-  place = z; const my = ++turnW, m = await ready(plate(z)); if (my !== turnW) return; const was = [...world.querySelectorAll(":scope>img")];
-  $("he").before(m); m.offsetWidth; m.className = "on"; $("dress").classList.toggle("light", INK.has(z)); $("dress").style.backgroundColor = SKY[z]; setTimeout(() => was.forEach(w => w.remove()), 520); bars();
+  const my = ++turnW, m = await ready(plate(z)); if (my !== turnW) return; const was = [...world.querySelectorAll(":scope>img")]; on.place = z;
+  $("he").before(m); m.offsetWidth; m.className = "on"; $("dress").classList.toggle("light", INK.has(z)); air(z, .45); setTimeout(() => was.forEach(w => w.remove()), 520); bars();
 }
-async function setSkin(k, hop) {
-  const same = k === skin; skin = k; const my = ++turnH, m = await ready(him(k, place)); if (my !== turnH) return; const was = [...body.children];
+async function setSkin(k, z, hop) {
+  const same = k === on.skin, my = ++turnH, m = await ready(him(k, z)); if (my !== turnH) return; const was = [...body.children]; on.skin = k;
   body.append(m); if (same) m.offsetWidth; else m.style.transition = "none"; m.className = "on"; if (same) setTimeout(() => was.forEach(w => w.remove()), 420); else was.forEach(w => w.remove());
   if (hop && !calm) jump();
 }
-function jump() { body.getAnimations().forEach(a => a.cancel()); body.animate([{transform: "scale(1.07,.9)"}, {transform: "translateY(-7%) scale(.965,1.05)", offset: .34, easing: "ease-in"}, {transform: "scale(1.05,.94)", offset: .66, easing: "ease-out"}, {transform: "none"}], {duration: 460, easing: "ease-out"}); }
+function jump() { if (acts.busy()) return; body.getAnimations().forEach(a => a.cancel()); body.animate([{transform: "scale(1.07,.9)"}, {transform: "translateY(-7%) scale(.965,1.05)", offset: .34, easing: "ease-in"}, {transform: "scale(1.05,.94)", offset: .66, easing: "ease-out"}, {transform: "none"}], {duration: 460, easing: "ease-out"}); }
+
+/* The wardrobe moves. As in the game he turns round once and has the new things on, snow flying off him; and to get to another place
+   he looks ahead and rolls away into the mist, and out of it into the next. The films are the game's own (tools/site/film/trip.py has the same times):
+   he alone, his shape in the lower half of each picture, and the slope without him. Here they are laid over each other. */
+const acts = (() => {
+  const TURN = 42, HALF = 21, LAND = 28, AWAY = 48, OVER = 8, LOOP = 32, COME = 84, CRUISE = 2 * Math.PI / (32 / 60), LAG = .17, STOP = .95;
+  const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); }, area = x => x <= 0 ? 0 : x < 1 ? x ** 3 - x ** 4 / 2 : x - .5, brake = x => x >= 1 ? 0 : .5 - x + area(x);
+  const gone = t => CRUISE * .7 * area(t / .7), seen = t => CRUISE * .84 * area((t - .1) / .84), A0 = (4 * Math.PI - gone(AWAY / 60)) / CRUISE - STOP / 2, B0 = .32, BRAKE = 2 * (A0 + STOP / 2 + LAG - B0);
+  const left = t => CRUISE * (t < A0 ? A0 - t + STOP / 2 : STOP * brake((t - A0) / STOP)), behind = t => CRUISE * (t < B0 ? B0 - t + BRAKE / 2 : BRAKE * brake((t - B0) / BRAKE));
+  const shut = t => sm((t - .24) / .54), clear = t => 1 - sm((t + .02) / .78);
+  /* the camera of the pictures of the places, and how big his ball is in them */
+  const CAM = {t: {fov: 64, eye: [3.1, 6.6], look: 1.45, w: 1080, h: 1800, R: .98}, w: {fov: 42, eye: [3, 8.4], look: 1.55, w: 2000, h: 1125, R: .865}};
+  for (const c of Object.values(CAM)) { const y = c.look - c.eye[0], z = -c.eye[1], l = Math.hypot(y, z), fy = y / l, fz = z / l, f = c.h / 2 / Math.tan(c.fov * Math.PI / 360); c.see = (x, y, z) => { const a = y - c.eye[0], b = z - c.eye[1], d = a * fy + b * fz, k = f / d; return [c.w / 2 + x * k, c.h / 2 - (b * fy - a * fz) * k, d > .3 ? k : 0]; }; }
+  let gl = null, cv = null, pics = null, dots = null, act = null, t = 0, last = 0, busy = false, off = 0, held = 0, dead = calm || !TAKES;      // held: for how long it has been waiting for a film
+  const store = new Map();
+  function film(url) { let f = store.get(url); if (f) store.delete(url); else f = takes(url, () => {}); store.set(url, f); f.load(); for (const [u, old] of store) { if (store.size <= 48) break; if (!act || !act.films.has(old)) { old.drop(); store.delete(u); } } return f; }
+  const kind = () => mid.matches ? "w" : "t";
+  const turnA = (k, z, w) => film(`turn-0c9e245c/${LIGHT[z]}-${k}${w}a.mp4`), turnB = (k, z, w) => film(`turn-0c9e245c/${LIGHT[z]}-${k}${w}b.mp4`), himOut = (k, z) => film(`ride-bab8709f/${LIGHT[z]}-${k}a.mp4`), himIn = (k, z) => film(`ride-bab8709f/${LIGHT[z]}-${k}b.mp4`), slopeOut = z => film(`ride-bab8709f/${kind()}${z}a.mp4`), slopeIn = z => film(`ride-bab8709f/${kind()}${z}b.mp4`);
+  function start() {
+    if (cv) return !!gl; cv = make("canvas", {className: "act"}); cv.setAttribute("aria-hidden", "true"); world.append(cv); gl = cv.getContext("webgl", {alpha: true, premultipliedAlpha: true, antialias: false}); if (!gl) { dead = true; return false; }
+    cv.addEventListener("webglcontextlost", () => { dead = true; stop(true); });
+    const build = (v, f) => { const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) { const x = gl.createShader(k); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p); return p; };
+    pics = build("attribute vec4 a;varying vec2 v;void main(){v=a.zw;gl_Position=vec4(a.xy,0,1);}", "precision mediump float;varying vec2 v;uniform sampler2D s;uniform float k;uniform float cut;void main(){if(cut<.5){gl_FragColor=vec4(texture2D(s,v).rgb,1)*k;}else{float h=clamp(v.y,.001,.999)*.5;float a=clamp((texture2D(s,vec2(v.x,h+.5)).g-.012)*1.025,0.,1.);gl_FragColor=vec4(texture2D(s,vec2(v.x,h)).rgb*a,a)*k;}}");
+    dots = build("attribute vec4 a;varying vec3 v;void main(){v=vec3(fract(a.zw)*4.-1.,floor(a.z)/255.);gl_Position=vec4(a.xy,0,1);}", "precision mediump float;varying vec3 v;void main(){float d=length(v.xy),a=(1.-smoothstep(.15,1.,d))*v.z;gl_FragColor=vec4(a);}");
+    pics.k = gl.getUniformLocation(pics, "k"); pics.cut = gl.getUniformLocation(pics, "cut"); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    q = room(); clearTimeout(off); gl.colorMask(false, false, false, false); paint(new ImageData(2, 2), [0, 0, 1, 1], 1, 1); specks([[0, 0, 0, 1, 1]]); gl.colorMask(true, true, true, true);      // so that the first time costs no more than the others
+    return true;
+  }
+  /* Where everything is: the picture of the place fills its box, and he stands in his own part of it. */
+  function room() {
+    const b = world.getBoundingClientRect(), h = $("he").getBoundingClientRect(), c = CAM[kind()], s = Math.max(b.width / c.w, b.height / c.h), d = Math.min(devicePixelRatio || 1, 2, 1700 / b.height), W = Math.round(b.width * d), H = Math.round(b.height * d);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H);
+    return {c, W: b.width, H: b.height, s, x: (b.width - c.w * s) / 2, y: (b.height - c.h * s) * rise, he: [h.left - b.left, h.top - b.top, h.width, h.height]};
+  }
+  let q = null, rise = .3;      // how much of what is too tall is cut off above
+  const quad = (x, y, w, h) => { const l = x / q.W * 2 - 1, r = (x + w) / q.W * 2 - 1, u = 1 - y / q.H * 2, d = 1 - (y + h) / q.H * 2; return [l, u, 0, 0, l, d, 0, 1, r, u, 1, 0, r, u, 1, 0, l, d, 0, 1, r, d, 1, 1]; };
+  function paint(f, at, k, cut) { gl.useProgram(pics); gl.uniform1f(pics.k, k); gl.uniform1f(pics.cut, cut); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, f); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(quad(...at)), gl.STREAM_DRAW); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+  const slope = (f, k) => paint(f, [q.x, q.y, q.c.w * q.s, q.c.h * q.s], k, 0);
+  /* he, so far ahead: smaller, and nearer to where the road ends */
+  function man(f, far, k) {
+    const [hx, hy, hw, hh] = q.he, a = q.c.see(0, 0, 0), b = q.c.see(0, 0, -far), e = b[2] / a[2], u = hw / 698, fx = hx + hw * .342, fy = hy + hh * .957, X = q.W / 2 + (fx - q.W / 2) * e, Y = fy + (b[1] - a[1]) * q.s;
+    paint(f, [X - (fx - hx + 252 * u) * e, Y - (fy - hy + 165 * u) * e, 1000 * u * e, 1100 * u * e], k, 1);
+  }
+  /* Snow in the air: what flies off him, what he throws up behind him, and flakes that come out of the mist. x, y, z, their speed, how long still, how long in all, how big. */
+  let bits = [], flakes = [], owed = 0; const R = Math.random;
+  function puff() { const r = q.c.R, g = r / .73; for (let i = 0; i < 46; i++) { const a = R() * 6.283, up = Math.cos(R() * 1.35), o = Math.sqrt(1 - up * up), v = (1.6 + R() * 4.6) * g, l = .42 + R() * .4; bits.push([Math.cos(a) * o * .5 * g, r * 1.25 + up * .45 * g, Math.sin(a) * o * .5 * g, Math.cos(a) * o * v, up * v, Math.sin(a) * o * v, l, l, (.045 + R() * .05) * g]); } }
+  function spray(far, pace, dt) { const g = q.c.R / .73; owed += pace * 3 * dt; while (owed > 1) { owed--; const l = .28 + R() * .3; bits.push([(R() - .5) * .9 * g, .08, -far + q.c.R * .55, (R() - .5) * 1.6, (1.2 + R() * 1.9) * g, pace * .62 + R() * 1.4, l, l, (.028 + R() * .03) * g]); } }
+  function drift(dt, pace, k) {      // k: how thick the mist is
+    if (!flakes.length) flakes = Array.from({length: 90}, () => [(R() - .5) * 13, R() * 6.5, -R() * 15 + 3.5, .02 + R() * .035]);
+    for (const f of flakes) { f[2] += pace * dt; f[1] -= dt * .8; if (f[2] > 3.6 || f[1] < 0) { f[0] = (R() - .5) * 13; f[1] = .2 + R() * 6.5; f[2] = pace > 1 ? -9 - R() * 6 : -R() * 14 + 4; } }
+    return flakes.map(f => [f[0], f[1], f[2], f[3], Math.min(1, k * 1.1) * clamp((f[2] + 15) / 5) * .85]);
+  }
+  function specks(list) {
+    if (!list.length) return; const v = []; for (const [x, y, z, r, a] of list) { const [X, Y, k] = q.c.see(x, y, z); if (!k || a <= .01) continue; const e = Math.max(.8, r * k * q.s), c = Math.floor(a * 255), p = quad(q.x + X * q.s - e, q.y + Y * q.s - e, 2 * e, 2 * e); for (let i = 0; i < 24; i += 4) v.push(p[i], p[i + 1], c + p[i + 2] / 2, p[i + 3] / 2); }
+    if (!v.length) return; gl.useProgram(dots); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STREAM_DRAW); gl.drawArrays(gl.TRIANGLES, 0, v.length / 4);
+  }
+  function fall(dt) { for (const b of bits) { b[0] += b[3] * dt; b[1] += b[4] * dt; b[2] += b[5] * dt; b[4] -= 11 * dt; b[6] -= dt; } bits = bits.filter(b => b[6] > 0 && b[1] > 0); return bits.map(b => [b[0], b[1], b[2], b[8], clamp(b[6] / b[7] * 3)]); }
+
+  function next() {      // what is to be done to get to what was chosen
+    if (skin === on.skin && place === on.place) return null; const z = on.place, k = on.skin;
+    const a = skin !== k ? {way: act?.way ?? 1, k, to: skin, z, films: new Set()} : {trip: true, k, z, to: place, from: -1, films: new Set()};
+    if (a.trip) { a.out = himOut(k, z); a.back = slopeOut(z); a.kind = kind(); himIn(k, place); slopeIn(place); } else { const w = way; a.w = w; a.a = turnA(k, z, w); a.b = turnB(skin, z, w); }
+    return a;
+  }
+  let way = "r";
+  const has = (f, i) => { f.want(i, Math.min(i + 7, f.film ? f.film.n - 1 : i)); return f.get(i); };
+  function step(now) {
+    const dt = clamp((now - last) / 1000, 0, .034); last = now; if (!act) { busy = false; return; }
+    held += dt; if (dead || held > 8 || [...act.films].some(f => f.failed || f.cut)) return stop(true);
+    q = room(); const n = Math.floor(t * 60), clearAll = () => { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }; let there = false, over = false;
+    if (!act.trip) {
+      if (n < HALF - 3 && skin !== act.to && place === act.z) { const b = turnB(skin, act.z, act.w); if (b.get(0) || b.last > 8 && has(b, 0)) { act.to = skin; act.b = b; } }      // he had not got it on yet
+      act.films = new Set([act.a, act.b]); const f = n < HALF ? has(act.a, n) : has(act.b, Math.min(n - HALF, TURN - HALF + LAND - 1)); if (n >= HALF - 7) act.b.want(Math.max(0, n - HALF), Math.max(0, n - HALF) + 7);
+      if (f && (t > 0 || act.b.last > 20)) { there = true; clearAll(); if (n >= HALF && !act.puffed) { act.puffed = true; puff(); } man(f, 0, 1); specks(fall(dt)); over = n >= TURN + LAND - 1 || n >= TURN + 2 && (skin !== act.to || place !== act.z); }
+    } else {
+      if (act.from < 0 && act.to !== place) act.to = place;      // he has not come out of the mist yet
+      const inH = himIn(act.k, act.to), inW = slopeIn(act.to), end = OVER + COME - 1; act.films = new Set([act.out, act.back, inH, inW]);
+      if (act.from < 0 && n >= AWAY - 14) { const a = has(inH, 0), b = has(inW, 0); if (a && b && n >= AWAY && (n - AWAY) % LOOP < 3 && inH.last > 40 && inW.last > 40) act.from = n - (n - AWAY) % LOOP; }
+      const c = act.from < 0 ? -1 : n - act.from, outer = c < OVER, h0 = outer && has(act.out, n < AWAY + OVER ? n : AWAY + (n - AWAY) % LOOP), w0 = outer && has(act.back, Math.min(n, AWAY + OVER - 1)), h1 = c >= 0 && has(inH, Math.min(c, end)), w1 = c >= 0 && has(inW, Math.min(c, end));
+      if ((!outer || h0 && w0) && (c < 0 || h1 && w1) && (t > 0 || inH.last >= 0 && inW.last >= 0 || (act.held = (act.held || 0) + dt) > .5)) {
+        there = true; const u = (c - OVER + 1) / 60, v = (n + 1) / 60, r = q.c.R, far = c < 0 ? (gone(v) - seen(v)) * r : (behind(u) - left(u)) * r, mix = outer ? (c + .5) / OVER : 1, pace = r * 60 * (c < 0 ? seen(v) - seen(v - 1 / 60) : Math.max(0, behind(u - 1 / 60) - behind(u))), own = r * 60 * (c < 0 ? gone(v) - gone(v - 1 / 60) : Math.max(0, left(u - 1 / 60) - left(u)));
+        clearAll(); if (outer) slope(w0, 1); if (c >= 0) slope(w1, mix); specks(drift(dt, pace, c < 0 ? shut(v) : clear(u))); if (outer) man(h0, far, 1); if (c >= 0) man(h1, far, mix); spray(far, own, dt); for (const b of bits) b[2] += pace * dt * .38; specks(fall(dt));
+        if (c >= 0 && !act.plate) { act.plate = ready(plate(act.to)); air(act.to, OVER / 60); } $("dress").classList.toggle("away", c < OVER + 30);      /* the mist has a colour of its own */
+        if (c >= OVER / 2 && !act.told) { act.told = true; on.place = act.to; $("dress").classList.toggle("light", INK.has(act.to)); bars(); }
+        over = c >= end || c >= end - 20 && place !== act.to;
+      }
+    }
+    if (there) { if (!act.trip || act.from >= 0 || n < AWAY + OVER) held = 0; if (cv.style.visibility !== "visible") { cv.style.transition = "none"; cv.style.opacity = 1; cv.style.visibility = "visible"; body.style.visibility = "hidden"; } t += dt; }
+    if (over) return rest(); requestAnimationFrame(step);
+  }
+  /* One is done: the pictures that stay are laid under it, then the next begins or the films go. */
+  async function rest() {
+    const a = act; if (a.trip) on.place = a.to; else on.skin = a.to;
+    if (a.trip) { const p = await a.plate; if (act !== a) return; const was = [...world.querySelectorAll(":scope>img")]; p.style.transition = "none"; p.className = "on"; $("he").before(p); was.forEach(w => w.remove()); }      // also when he turns round at once: then it is what can be seen behind him
+    $("dress").classList.toggle("away", false); const more = next();
+    if (more) { act = more; t = 0; for (const f of a.films) if (![more.out, more.back, more.a, more.b].includes(f)) f.rest(); requestAnimationFrame(step); return; }
+    const m = await ready(him(on.skin, on.place)); if (act !== a) return;
+    m.style.transition = "none"; m.className = "on"; body.replaceChildren(m); body.style.visibility = ""; act = null; for (const f of a.films) f.rest(); bits = []; ahead();
+    if (skin !== on.skin || place !== on.place) return run(); cv.style.transition = "opacity .16s linear"; cv.style.opacity = 0; busy = false; clearTimeout(off); off = setTimeout(() => { if (!act) cv.style.visibility = "hidden"; }, 200);
+  }
+  function stop(plain) { $("dress").classList.remove("away"); const a = act; act = null; busy = false; if (a) for (const f of a.films) f.rest(); if (cv) cv.style.visibility = "hidden"; body.style.visibility = ""; if (plain) { setPlace(place); setSkin(skin, place, false); } }
+  function run() {
+    if (act) return; rise = (parseFloat(getComputedStyle(world).getPropertyValue("--rise")) || 30) / 100; if (dead || !opened || !start()) return stop(true); act = next(); if (!act) { busy = false; return; } clearTimeout(off); t = held = 0; bits = []; flakes = []; last = performance.now(); busy = true; requestAnimationFrame(step);
+  }
+  /* What he may want next is fetched before he asks. */
+  function ahead() { if (dead || !on.skin || !start()) return; if (navigator.connection?.saveData) return; const z = on.place, k = on.skin; for (const w of ["l", "r"]) turnA(k, z, w); if ($("places").hidden) for (const d of [1, 2, 3, -1]) turnB((k + d + 17) % 18 + 1, z, d > 0 ? "l" : "r"); else { himOut(k, z); slopeOut(z); } }
+  return {busy: () => !!act, run, ahead, halt() { if (act) stop(true); }, way(w) { if (!act || act.trip) way = w; },
+    soon(k, z) { if (dead || !opened) return; if (z !== on.place) { himIn(on.skin, z); slopeIn(z); himOut(on.skin, on.place); slopeOut(on.place); } else if (k !== on.skin) { const w = k > on.skin ? "l" : "r"; turnA(on.skin, z, w); turnB(k, z, w); } }};
+})();
 function mark(row, i) { [...row.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); const b = row.children[i]; if (!row.hidden) row.scrollTo({left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: calm ? "auto" : "smooth"}); }
-function wear(k) { setSkin(k, true); mark($("looks"), k - 1); }
-function stand(z) { setPlace(z); setSkin(skin, false); mark($("places"), z); }
-for (let k = 1; k <= 18; k++) { const b = make("button", {type: "button"}, make("img", {src: `head-19342c66/${k}.webp`, alt: "", width: 176, height: 176, loading: "lazy"})); b.setAttribute("aria-label", k); b.onclick = () => wear(k); $("looks").append(b); }
-for (let z = 0; z < 10; z++) { const b = make("button", {type: "button"}, make("img", {src: `world-9e679eeb/s${z}.webp`, alt: "", width: 208, height: 148, loading: "lazy"}), make("span")); b.onclick = () => stand(z); $("places").append(b); }
-function tab(i, focus) { for (const k of [0, 1]) { const b = $("tab" + k); b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; if (k === i && focus) b.focus(); } $("tabs").classList.toggle("two2", i === 1); $("looks").hidden = i === 1; $("places").hidden = i === 0; mark(i ? $("places") : $("looks"), i ? place : skin - 1); }
+function wear(k, d = Math.sign(k - skin)) { if (k === skin) return jump(); skin = k; acts.way(d > 0 ? "l" : "r"); acts.run(); mark($("looks"), k - 1); }
+function stand(z) { place = z; acts.run(); mark($("places"), z); }
+for (let k = 1; k <= 18; k++) { const b = make("button", {type: "button"}, make("img", {src: `head-19342c66/${k}.webp`, alt: "", width: 176, height: 176, loading: "lazy"})); b.setAttribute("aria-label", k); b.onclick = () => wear(k); b.onpointerdown = () => acts.soon(k, place); $("looks").append(b); }
+for (let z = 0; z < 10; z++) { const b = make("button", {type: "button"}, make("img", {src: `world-60ae3cfa/s${z}.webp`, alt: "", width: 208, height: 148, loading: "lazy"}), make("span")); b.onclick = () => stand(z); b.onpointerdown = () => acts.soon(skin, z); $("places").append(b); }
+function tab(i, focus) { for (const k of [0, 1]) { const b = $("tab" + k); b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; if (k === i && focus) b.focus(); } $("tabs").classList.toggle("two2", i === 1); $("looks").hidden = i === 1; $("places").hidden = i === 0; mark(i ? $("places") : $("looks"), i ? place : skin - 1); if (opened) acts.ahead(); }
 $("tab0").onclick = () => tab(0); $("tab1").onclick = () => tab(1); $("tabs").addEventListener("keydown", e => { if (/^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); tab($("looks").hidden ? 0 : 1, true); } });
+/* The arrows beside the two tabs: for a mouse, which cannot push a row along. */
+{ const row = () => $($("looks").hidden ? "places" : "looks"), edge = () => { const r = row(); $("left").setAttribute("aria-disabled", r.scrollLeft < 8); $("right").setAttribute("aria-disabled", r.scrollLeft > r.scrollWidth - r.clientWidth - 8); }, go = d => row().scrollBy({left: d * row().clientWidth * .7, behavior: calm ? "auto" : "smooth"});
+  $("left").onclick = () => go(-1); $("right").onclick = () => go(1); for (const i of ["looks", "places"]) $(i).addEventListener("scroll", edge, {passive: true}); for (const i of ["tab0", "tab1"]) $(i).addEventListener("click", () => setTimeout(edge)); new ResizeObserver(edge).observe($("tabs")); }
 /* A swipe on the slope puts on the next one, as in the game; a tap makes him hop. */
 { let from = null; const area = $("dress");
   area.addEventListener("pointerdown", e => { from = e.target.closest(".tray") ? null : [e.clientX, e.clientY]; });
   area.addEventListener("pointercancel", () => { from = null; });
-  area.addEventListener("pointerup", e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) { const d = dx < 0 ? 1 : -1; if ($("looks").hidden) stand((place + d + 10) % 10); else wear((skin + d + 17) % 18 + 1); } else if (Math.hypot(dx, dy) < 8 && e.target.closest(".he") && !calm) jump(); }); }
-new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); opened = true; skin = 0; setPlace(place); setSkin(1, false); mark($("looks"), 0); mark($("places"), place); } }, {rootMargin: "120% 0px"}).observe($("dress"));
-mid.addEventListener("change", () => { if (opened) setPlace(place); show(); });
+  area.addEventListener("pointerup", e => { if (!from) return; const dx = e.clientX - from[0], dy = e.clientY - from[1]; from = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) { const d = dx < 0 ? 1 : -1; if ($("looks").hidden) stand((place + d + 10) % 10); else wear((skin + d + 17) % 18 + 1, d); } else if (Math.hypot(dx, dy) < 8 && e.target.closest(".he") && !calm) jump(); }); }
+new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); opened = true; for (const m of $("dress").querySelectorAll(".tray img")) m.loading = "eager"; /* no empty buttons when the row runs along */ on.skin = 0; setPlace(place); setSkin(skin, place, false).then(acts.ahead); mark($("looks"), skin - 1); mark($("places"), place); } }, {rootMargin: "120% 0px"}).observe($("dress"));
+mid.addEventListener("change", () => { if (opened) { if (acts.busy()) acts.halt(); else setPlace(place); } show(); });
 
 function show() {
   let c = null; try { c = read(); } catch {}
   document.documentElement.lang = lang; document.title = c ? who(c.name) : T.name; $("name").textContent = $("bar0").textContent = T.name;
-  $("logo").hidden = !!c; logo(); $("dare").hidden = !c; $("hero").classList.toggle("dared", !!c); $("field").hidden = !c;
+  $("title").hidden = !!c; tell($("line"), T.sub, parts); logo(); $("dare").hidden = !c; $("hero").classList.toggle("dared", !!c); $("field").hidden = !c;
   if (c) {      // a challenge shows who sent it
     $("who").textContent = who(c.name); $("big").replaceChildren(c.metres.toLocaleString(lang), make("small", {textContent: "m"})); $("ask").textContent = T.dare; if (front) front.see(false);
     $("field").replaceChildren(make("div", {className: "world"}, make("img", {src: plate(0), alt: "", className: "on"}), make("div", {className: "he"}, make("img", {src: him(c.skin, 0), alt: "", className: "on"})))); brag();
   } else { cover(); if (front) front.see(scrollY < innerHeight); }
   const g = $("go"); g.hidden = !c && !STORE; g.textContent = c ? T.go : T.get; g.href = c ? "degul://#" + c.raw : STORE || "#";
-  $("soon").hidden = !g.hidden; $("soon").textContent = $("later").textContent = T.soon; $("later").hidden = !!STORE; $("get").hidden = !STORE; $("get").textContent = $("bar1").textContent = T.get; $("get").href = $("bar1").href = STORE || "#"; $("bar").hidden = !STORE;
+  $("soon").hidden = !g.hidden; $("soon").textContent = $("later").textContent = T.soon; $("later").hidden = !!STORE; $("send").textContent = T.send[0]; $("send").hidden = !!STORE || !navigator.share && !navigator.clipboard; $("get").hidden = !STORE; $("get").textContent = $("bar1").textContent = T.get; $("get").href = $("bar1").href = STORE || "#"; $("bar").hidden = !STORE;
   note(c && !STORE ? T.soon : "", !!c);
-  $("r0").textContent = T.r[0]; $("r1").textContent = T.r[1]; $("f0").textContent = T.f; $("p0").textContent = T.p[0]; tell($("p1"), T.p[1]); $("w0").textContent = T.w;
+  $("r0").textContent = T.r[0]; tell($("r1"), T.r[1], parts); $("f0").textContent = T.f; $("p0").textContent = T.p[0]; tell($("p1"), T.p[1]); $("w0").textContent = T.w;
   [...cards.children].forEach((li, i) => { li.children[1].textContent = T.foes[i][0]; tell(li.children[2], T.foes[i][1]); });
-  $("back").setAttribute("aria-label", T.ways[0]); $("next").setAttribute("aria-label", T.ways[1]); $("tab0").textContent = T.tabs[0]; $("tab1").textContent = T.tabs[1]; [...$("places").children].forEach((b, i) => { b.lastChild.textContent = T.maps[i]; });
+  $("back").setAttribute("aria-label", T.ways[0]); $("next").setAttribute("aria-label", T.ways[1]); $("left").setAttribute("aria-label", T.ways[0]); $("right").setAttribute("aria-label", T.ways[1]); $("tab0").replaceChildren(T.tabs[0], make("small", {textContent: 18})); $("tab1").replaceChildren(T.tabs[1], make("small", {textContent: 10})); [...$("places").children].forEach((b, i) => { b.lastChild.textContent = T.maps[i]; });
   [...$("looks").children].forEach((b, i) => b.setAttribute("aria-label", `${T.tabs[0]} ${i + 1}`));
   $("support").textContent = T.support; $("privacy").textContent = T.privacy; $("lang").setAttribute("aria-label", T.lang);
   for (const i of ["support", "privacy"]) $(i).href = `${i}/?lang=${lang}`;
@@ -429,17 +650,32 @@ $("lang").addEventListener("change", e => { lang = e.target.value; T = ALL[lang]
 /* The phone's own bars take the colour of what lies under them; the way to the store stays at hand once the first one is out of sight. */
 const PAGE = "#f6fafe";
 /* What lies at a height of the screen, and how far down in it that is. */
-function at(y) { for (const i of ["foes", "roll", "dress", "play", "end"]) { const r = $(i).getBoundingClientRect(), g = i === "dress" ? 30 : 0; /* not before its round corners are past */ if (r.top + g <= y && r.bottom - g > y) return [i, i === "roll" ? (y - Math.max(0, r.top)) / $("stage").offsetHeight : (y - r.top) / r.height]; } return scrollY < innerHeight ? ["hero", y / innerHeight] : ["", 0]; }
+function at(y) { const misty = +$("white").style.opacity < 1 && !calm; for (const i of ["end", "dress", "play", ...(misty ? ["roll", "foes"] : ["foes", "roll"])]) { const r = $(i).getBoundingClientRect(), g = y > innerHeight / 2 && /dress|play|end/.test(i) ? 12 : 0; /* below, not before its round corners are nearly past */ if (r.top + g <= y && r.bottom > y) return [i, i === "roll" ? (y - Math.max(0, r.top)) / $("stage").offsetHeight : (y - r.top) / r.height]; } return scrollY < innerHeight ? ["hero", y / innerHeight] : $("end").getBoundingClientRect().bottom <= y ? ["end", 1] : ["", 0]; }
+/* The last scene, and the page passed on to a friend: with the phone's own sheet, or else copied. */
+let bye = null;
+function last() {
+  const kind = flat.matches ? "wide" : "tall"; if (calm || bye && bye.kind === kind) return; const was = bye; if (was) was.drop();
+  bye = reel($("bye"), `end-b992ef9a/${kind}.mp4`); bye.kind = kind; if (was) { bye.bring(); bye.see(true); } else { new IntersectionObserver((s, o) => { if (s.some(e => e.isIntersecting)) { o.disconnect(); bye.bring(); } }, {rootMargin: "120% 0px"}).observe($("end")); new IntersectionObserver(s => bye.see(s.at(-1).isIntersecting), {threshold: .02}).observe($("end")); }
+}
+last(); flat.addEventListener("change", last);
+$("send").addEventListener("click", async () => {
+  const url = location.origin + location.pathname + "?lang=" + lang; if (navigator.share) { try { await navigator.share({title: T.name, text: T.sub, url}); } catch {} return; }
+  try { await navigator.clipboard.writeText(url); $("send").textContent = T.send[1]; setTimeout(() => { $("send").textContent = T.send[0]; }, 2200); } catch {}
+});
 /* The bars go white together with the picture, a sixth at a time. */
-function mist(o) { const k = Math.round(o * 6) / 6, from = [214, 199, 224], to = [246, 250, 254]; return `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * k)).join(", ")})`; }
+function mist(o, n = 6, from = [231, 217, 243], to = [246, 250, 254]) { const k = Math.round(o * n) / n; return `rgb(${from.map((v, i) => Math.round(v + (to[i] - v) * k)).join(", ")})`; }
 function tint(y) {
-  const [i, f] = at(y); if (i === "hero") return f > .5 ? "#e2f0fd" : $("logo").hidden ? SKY[0] : "#2a7fdb";
-  if (i === "roll") return $("white").style.opacity > 0 ? mist($("white").style.opacity) : f < .3 ? $("told").style.opacity > .5 ? "#cf5b55" : "#de796d" : "#d6c7e0"; if (i === "dress") return f < .45 ? SKY[place] : GROUND[place]; return PAGE;
+  const [i, f] = at(y); if (i === "hero") return f > .5 ? "#e2f0fd" : $("title").hidden ? SKY[0] : "#2a7fdb";
+  if (i === "roll") { const w = +$("white").style.opacity, s = f < .3 && roll.sky(); return s ? mist(w, 10, s) : w > 0 || f >= .3 ? mist(w) : mist($("told").style.opacity || 1, 10, [248, 133, 107], [217, 82, 61]); } if (i === "dress") return f < .45 ? SKY[on.place] : GROUND[on.place]; if (i === "end") return f < .45 ? SKY[9] : GROUND[9]; if (i === "play") return "#1b2354"; return PAGE;
 }
 /* Safari looks at a strip only once, so a new colour needs a new strip. */
 const strips = {}; function strip(i, c) { if (strips[i] === c) return; strips[i] = c; const e = make("div", {className: "edge", id: i}); e.setAttribute("aria-hidden", "true"); e.style.backgroundColor = c; $(i).replaceWith(e); }
+/* The round corners of a part grow straight as it gets to the top: there it goes over into the strip. */
+const sheets = ["play", "dress", "end"].map($), bent = [];
 function bars() {
-  const up = tint(2), low = tint(innerHeight - 3);
+  sheets.forEach((e, i) => { const k = clamp(e.getBoundingClientRect().top / 90); if (bent[i] !== k) { bent[i] = k; e.style.borderRadius = k < 1 ? `calc(var(--sheet)*${k.toFixed(3)}) calc(var(--sheet)*${k.toFixed(3)}) 0 0` : ""; } });
+  const up = tint(2), low = tint(innerHeight - 3), under = $("end").getBoundingClientRect().top < innerHeight ? GROUND[9] : scrollY > innerHeight / 2 ? PAGE : $("title").hidden ? SKY[0] : "#2a7fdb";      // pulled past either end the page shows what lies under it: snow below, sky above
+  if (bent.under !== under) document.documentElement.style.backgroundColor = document.body.style.backgroundColor = bent.under = under;
   strip("top", up); strip("low", low);
   const m = document.querySelector("meta[name=theme-color]"); if (m.content !== up) m.content = up;
   if (front) front.see(scrollY < innerHeight && $("dare").hidden);
